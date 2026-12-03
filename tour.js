@@ -63,7 +63,7 @@ nav a.hx-navget{justify-content:center;background:#4f7bff;color:#fff;font-weight
 #hx-coach .hx-note{font-size:12.5px;color:#9aa1ad;margin-top:10px}
 #hx-coach .hx-note a{color:#c9cdd6}
 @media (max-width:900px){
-  #hx-coach:focus-within{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto}
+  #hx-coach:has(input:focus){top:calc(12px + env(safe-area-inset-top,0px));bottom:auto}
   #hx-coach{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;padding:14px 16px}
   #hx-coach h3{font-size:17px}
   #hx-coach p{font-size:13.5px}
