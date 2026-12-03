@@ -253,9 +253,32 @@ const all = () => state.extra.concat(INQ);
 const cur = () => all().find(x => x.id === state.sel);
 const dateLabel = p => p.day ? (p.month >= 0 ? MONTHS[p.month][0].toUpperCase() + MONTHS[p.month].slice(1) : '') + ' ' + p.day : '';
 const isBooked = p => p.month === 5 && BOOKED.includes(p.day);
+// A pasted message's sender name, only when it is plainly there ("I'm Maria", "- Maria", "Thanks, Maria"). Otherwise null.
+const NOT_NAMES = new Set('hi hello hey dear thanks thank thx cheers best regards warmly sincerely love xo sent from the a an we i im my our this that so very just really also looking planning getting hoping wondering writing reaching interested excited happy wedding event party flowers floral june july may april august september october november december january february march monday tuesday wednesday thursday friday saturday sunday yes no please team mr mrs ms dr sir madam everyone there all again regarding re fwd important urgent quick curious new interested reaching inquiring emailing contacting texting'.split(' '));
+const BIZ = /\b(llc|inc|co|corp|ltd|company|events?|weddings?|planning|planners?|catering|studios?|design|designs|group|team|agency|productions?|venue|hotel|florals?|flowers?|shop|club|church|school|office)\b/i;
+function nameOk(w){ return !!w && /^\p{Lu}\p{Ll}+(?:[-']\p{Lu}?\p{Ll}+)?$/u.test(w) && !NOT_NAMES.has(w.toLowerCase().replace(/'/g, '')); }
+function senderName(text){
+  const NM = "(\\p{Lu}[\\p{L}'-]*)";
+  const intro = new RegExp("\\b(?:I'm|I’m|I am|[Mm]y name is|[Mm]y name's|[Tt]his is)\\s+" + NM + "(?=[\\s,.!;:)]|$)", 'u').exec(text);
+  if (intro && nameOk(intro[1])) return intro[1];
+  const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const sign = s => { const t = s.replace(/[.!]+$/, '').trim(); if (BIZ.test(t)) return null; const ws = t.split(/\s+/); if (ws.length > 2 || !ws.every(nameOk)) return null; return ws[0]; };
+  for (let i = lines.length - 1; i >= Math.max(0, lines.length - 4); i--) {
+    const l = lines[i];
+    let m = /^[-–—~]\s*(.+)$/.exec(l); if (m) { const n = sign(m[1]); if (n) return n; continue; }
+    m = /^(?:thanks|thank you|thanks so much|thank you so much|many thanks|best|best regards|kind regards|regards|warmly|cheers|sincerely|xo|love)\b[\s,!.]*(?:so much[\s,!.]*)?(.*)$/i.exec(l);
+    if (m) { if (m[1]) { const n = sign(m[1]); if (n) return n; } else if (lines[i + 1]) { const n = sign(lines[i + 1]); if (n) return n; } }
+  }
+  const tail = /(?:^|[\s.!?])(?:thanks|thank you|cheers|best|xo)[\s,!.]+(?:so much[\s,!.]+)?(\p{Lu}\p{Ll}+)[.!]?\s*$/iu.exec(text.trim());
+  if (tail && nameOk(tail[1])) return tail[1];
+  const dash = /\s[-–—~]\s?(\p{Lu}\p{Ll}+)[.!]?\s*$/u.exec(text.trim());
+  if (dash && nameOk(dash[1])) return dash[1];
+  return null;
+}
 function draft(q, p, k){
-  const [a, b] = SHEET[k.row][2][k.band], first = q.name.split(' ')[0], date = dateLabel(p);
-  const opener = `Hi ${first}! Thank you so much for thinking of us${date ? ' for ' + date : ''}.`;
+  const [a, b] = SHEET[k.row][2][k.band], first = 'greet' in q ? q.greet : q.name.split(' ')[0], date = dateLabel(p);
+  const thanks = `hank you so much for thinking of us${date ? ' for ' + date : ''}.`;
+  const opener = first ? `Hi ${first}! T${thanks}` : `Hi there, t${thanks}`;
   const price = `For ${p.guests ? 'about ' + p.guests + ' guests' : 'your event'}, our ${SHEET[k.row][0]} package usually runs <mark id="rng">${money(a)} to ${money(b)}</mark>, depending on the flowers and how many pieces you'd like.`;
   return `${opener}\n\n${price}\n\nI'd love to hear more about what you're picturing. Could you do a quick call Tuesday at 10 AM or Thursday at 4:30 PM?\n\nWarmly,\nMarigold Lane Flowers`;
 }
@@ -283,7 +306,7 @@ document.addEventListener('click', async e => {
     const text = $('#pasteBox').value.trim();
     if (!text) { toast('Paste a message first.'); return; }
     const id = 'p' + (state.extra.length + 1);
-    state.extra.unshift({ id, name:'Pasted inquiry', when:'Just now', via:'Pasted', text });
+    state.extra.unshift({ id, name:'Pasted inquiry', greet:senderName(text), when:'Just now', via:'Pasted', text });
     state.sel = id; state.sent = false; $('#pasteBox').value = ''; render(); $('#asked').scrollIntoView({ block:'start' }); return;
   }
   if (e.target.closest('#copyBtn')) { try { await navigator.clipboard.writeText($('#reply').innerText); toast('Copied. Paste it into your email or DM and send it yourself.'); } catch (err) { toast("Couldn't copy here. Press and hold the text to copy it."); } return; }
