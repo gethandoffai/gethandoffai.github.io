@@ -75,6 +75,7 @@ section { padding-block: clamp(72px, 11vw, 132px); }
 .vsnd { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--body); color: #161617; background: var(--amber); border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 .vsnd[hidden] { display: none; }
 .vid .label { max-width: 960px; margin: 0 auto; }
+@media (max-width: 600px) { .vbox { border-radius: 14px; } .vsnd { left: auto; right: 8px; bottom: 8px; transform: none; font-size: 12px; padding: 8px 12px; gap: 6px; } }
 /* hero */
 .hero { padding-top: clamp(56px, 9vw, 110px); }
 .hero .label { margin-bottom: 30px; }
