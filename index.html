@@ -68,6 +68,13 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 section { padding-block: clamp(72px, 11vw, 132px); }
 .head { display: flex; flex-direction: column; gap: 20px; margin-bottom: 52px; }
 
+/* sales video */
+.vid { padding-top: clamp(40px, 6vw, 72px); }
+.vbox { position: relative; max-width: 960px; margin: 18px auto 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.vbox video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.vsnd { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--body); color: #161617; background: var(--amber); border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.vsnd[hidden] { display: none; }
+.vid .label { max-width: 960px; margin: 0 auto; }
 /* hero */
 .hero { padding-top: clamp(56px, 9vw, 110px); }
 .hero .label { margin-bottom: 30px; }
@@ -361,6 +368,18 @@ footer a:hover { color: var(--fg); }
     </div>
   </section>
 
+  <section class="vid">
+    <div class="wrap">
+      <p class="label">See it in 35 seconds</p>
+      <div class="vbox">
+        <video id="salesVid" muted playsinline loop preload="none" poster="media/handoff-sales-poster.jpg" aria-label="Handoff in 35 seconds">
+          <source src="media/handoff-sales.mp4" type="video/mp4">
+        </video>
+        <button class="vsnd" id="vsnd" type="button">&#128264; Tap for sound</button>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap stat">
       <div>
@@ -575,6 +594,17 @@ window.scrollTo(0, 0);
 window.addEventListener('hashchange', function () {
   history.replaceState(null, '', location.pathname + location.search);
 });
+</script>
+<script>
+(function(){
+  var v=document.getElementById('salesVid'), b=document.getElementById('vsnd');
+  if(!v) return;
+  var go=function(){ v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(v.paused) go(); } else if(!v.paused && v.muted){ v.pause(); } }); },{threshold:.35}).observe(v);
+  } else go();
+  b.addEventListener('click',function(){ v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; go(); b.hidden=true; });
+})();
 </script>
 </body>
 </html>
