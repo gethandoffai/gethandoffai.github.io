@@ -2,19 +2,19 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Live Demos · Handoff</title>
-<meta name="description" content="Pick the one closest to your business and click around. Each demo runs on sample data.">
-<meta property="og:title" content="Live demos · Handoff">
-<meta property="og:description" content="Pick the one closest to your business and click around.">
+<title>See Handoff · AI help for your small business, all in one place</title>
+<meta name="description" content="We set up an AI assistant for your business, so replies, posts, research and the busywork live in one place. $150 a month, no setup fee.">
+<meta property="og:title" content="See Handoff in 35 seconds">
+<meta property="og:description" content="AI help for your small business, all in one place. We set it up for you.">
 <meta property="og:url" content="https://gethandoff.net/demos/">
-<meta property="og:image" content="https://gethandoff.net/get/og.jpg">
+<meta property="og:image" content="https://gethandoff.net/media/handoff-sales-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161617">
 <link rel="icon" href="../mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Every live demo in one place. Same look as the landing page. */
+/* Where the Instagram bio link lands. Sells Handoff first, a few live demos lower down. Same look as the landing page. */
 :root {
   --bg: #161617; --card: #1f1f21; --line: #2f2f33; --fg: #f2f2f3; --muted: #a3a5ab;
   --blue: #4f7bff; --amber: #ffb347; --purple: #9a6cf0; --ink: #161617;
@@ -38,25 +38,65 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .back { font-size: 14px; color: var(--muted); text-decoration: none; }
 .label { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
 h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; }
-h1 { font-weight: 700; font-size: clamp(38px, 6.5vw, 68px); line-height: 1.02; letter-spacing: -.04em; }
+h1 { font-weight: 700; font-size: clamp(38px, 6.5vw, 68px); line-height: 1.1; letter-spacing: -.04em; }
 h2 { font-weight: 700; font-size: 26px; line-height: 1.12; letter-spacing: -.02em; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 p { margin: 0; max-width: 60ch; }
 .muted { color: var(--muted); }
 header { padding-block: 56px 32px; display: grid; gap: 16px; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 48px; }
+.hl { display: inline-block; margin-top: .1em; white-space: nowrap; background: var(--amber); color: var(--ink); padding: .02em .12em .16em; line-height: 1; border-radius: .08em; }
+h2.big { font-size: clamp(32px, 5vw, 52px); line-height: 1.04; letter-spacing: -.035em; }
+section { padding-block: clamp(44px, 7vw, 80px); display: grid; gap: 16px; }
+section > * { min-width: 0; }
+.lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; color: #d6d7da; max-width: 44ch; }
+.cta { display: flex; gap: 10px 18px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.note { font: 500 13px/1.5 var(--mono); color: var(--amber); letter-spacing: .04em; }
+.vid { padding-top: 8px; }
+.vbox { position: relative; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.vbox video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.vsnd { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--body); color: #161617; background: var(--amber); border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.vsnd[hidden] { display: none; }
+.wide { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); margin-top: 16px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 16px; }
+.shots figure { margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 28px; border: 6px solid #0c0c0d; outline: 1px solid var(--line); }
+.shots figcaption { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.shots b { display: block; color: var(--fg); font: 600 19px/1.3 var(--display); }
+.only-phone { display: none !important; }
+.plan { background: var(--card); border: 1px solid var(--amber); border-radius: 22px; padding: 32px 30px; display: grid; gap: 16px; max-width: 620px; margin-top: 8px; }
+.price { font: 700 56px/1 var(--display); letter-spacing: -.03em; }
+.price small { font-size: .36em; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 16px; }
+.plan li { padding-left: 24px; position: relative; }
+.plan li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 2px; background: var(--amber); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
 .demo { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; min-width: 0; transition: transform .2s, border-color .2s; }
 .demo:hover { transform: translateY(-3px); border-color: var(--blue); }
 .demo:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-.demo img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+.demo img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 .demo div { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .item { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .for { margin: 0; font: 700 clamp(22px, 2.6vw, 28px)/1.15 var(--display); letter-spacing: -.02em; color: var(--amber); }
+h3 { font: 700 24px/1.15 var(--display); letter-spacing: -.02em; margin: 0; }
 .demo p { font-size: 15.5px; color: var(--muted); }
 .demo .go { margin-top: auto; padding-top: 10px; font-weight: 600; font-size: 15px; color: var(--blue); }
-.end { border-top: 1px solid var(--line); padding-block: 40px 64px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.end { border-top: 1px solid var(--line); justify-items: start; }
+footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size: 14px; color: var(--muted); }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible, .vsnd:focus-visible, .text:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.text { color: var(--fg); font-size: 15px; text-underline-offset: 4px; }
 .btn { display: inline-flex; font: 600 16px/1 var(--body); text-decoration: none; border-radius: 12px; padding: 17px 22px; background: var(--blue); color: var(--ink); }
-@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } header { padding-block: 36px 24px; } }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  header { padding-block: 32px 24px; }
+  .cta .btn { width: 100%; justify-content: center; }
+  .vbox { border-radius: 14px; }
+  .vsnd { left: auto; right: 8px; bottom: 8px; transform: none; font-size: 12px; padding: 8px 12px; gap: 6px; }
+  .wide { display: none; }
+  .only-phone { display: flex !important; }
+  .shots { grid-template-columns: minmax(0, 300px); justify-content: center; gap: 40px; }
+  .plan { padding: 28px 22px; }
+}
 </style>
 </head>
 <body>
@@ -67,27 +107,68 @@ header { padding-block: 56px 32px; display: grid; gap: 16px; }
 </div></nav>
 <main class="wrap">
   <header>
-    <p class="label">Live demos</p>
-    <h1>Pick the one closest to <em>your business.</em></h1>
-    <p class="muted">Each one walks you through in 6 quick steps and works on your phone. They run on sample data, and we build yours around your business.</p>
+    <p class="label">For small business owners</p>
+    <h1>AI help for your business, <span class="hl">all in one place.</span></h1>
+    <p class="lede">Handoff is an AI assistant we set up for you. It helps with replies, posts, research and the busywork, so you don't have to learn anything new.</p>
+    <div class="cta"><a class="btn" href="https://calendar.app.google/x9bPju4vi61FBud66" target="_blank" rel="noopener">Book a call &rarr;</a><p class="note">$150 a month. No setup fee.</p></div>
   </header>
-  <div class="grid">
-    <div class="item"><p class="for">Any business</p><a class="demo" href="/week/"><img src="/week/og.jpg" alt="" loading="lazy"><div><h2>Week of Content</h2><p>Hit one button and a whole week of posts fills in, in your voice or the style of a page you like.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Coffee shops and local businesses</p><a class="demo" href="/spy/"><img src="/spy/og.jpg" alt="" loading="lazy"><div><h2>Competitor Watch</h2><p>See what every competitor near you did this week, and get 3 moves to make every Monday.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Salons and barbers</p><a class="demo" href="/chair/"><img src="/chair/og.jpg" alt="" loading="lazy"><div><h2>Empty Chair Filler</h2><p>Turn tomorrow's empty chairs into extra money. It finds who could take each one and writes the text. You decide which ones need your OK.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Nail salons</p><a class="demo" href="/nails/"><img src="/chair/og.jpg" alt="" loading="lazy"><div><h2>Empty Chair Filler for nail salons</h2><p>Turn tomorrow's open gel fills into booked ones. It finds who could take each one and writes the text. You decide which ones need your OK.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Florists</p><a class="demo" href="/bloom/"><img src="/chair/og.jpg" alt="" loading="lazy"><div><h2>Inquiry Desk for florists</h2><p>Paste in a wedding or event inquiry. It picks the package from your price sheet, checks your booked dates and drafts the reply. You edit it and send it yourself.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Caterers</p><a class="demo" href="/lunch/"><img src="/radar/og.jpg" alt="" loading="lazy"><div><h2>Opening Day for caterers</h2><p>Every new business near your kitchen, from public LA city records, closest first. It writes the intro with your menu. You pick who gets it and send it yourself.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Beauty and jewelry brands</p><a class="demo" href="/doors/"><img src="/radar/og.jpg" alt="" loading="lazy"><div><h2>New Doors for beauty and jewelry brands</h2><p>Every new Texas boutique registered to sell last month, from public state records, by city and type. It writes a wholesale intro with your line sheet. You pick who gets it and send it yourself.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Real estate agents</p><a class="demo" href="/listing/"><img src="/listing/og.jpg" alt="" loading="lazy"><div><h2>One Listing, 10 Posts</h2><p>Drop in one listing and 10 pieces of marketing fan out, ready for your OK.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Anyone who sells to other businesses</p><a class="demo" href="/radar/"><img src="/radar/og.jpg" alt="" loading="lazy"><div><h2>Business Radar</h2><p>Every business that started near you, from real public records, with the letter written. City of LA only for now.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Anyone selling a product in stores</p><a class="demo" href="/stores/"><img src="/stores/og.jpg" alt="" loading="lazy"><div><h2>Store Hunter</h2><p>Find the stores that fit your product, with the pitch to each buyer already written.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-    <div class="item"><p class="for">Contractors and trades</p><a class="demo" href="/paid/"><img src="/paid/og.jpg" alt="" loading="lazy"><div><h2>Invoice Chaser</h2><p>See who owes you, who to chase first, and the reminder already written.</p><span class="go">Try this demo &rarr;</span></div></a></div>
-  </div>
-  <div class="end">
-    <div><h2>Don't see your business?</h2><p class="muted">Tell us what eats your week. We'll build it before you buy.</p></div>
-    <a class="btn" href="/get/?from=demos">See your options &rarr;</a>
-  </div>
+
+  <section class="vid">
+    <p class="label">See it in 35 seconds</p>
+    <div class="vbox">
+      <video id="salesVid" muted playsinline loop preload="none" poster="/media/handoff-sales-poster.jpg" aria-label="Handoff in 35 seconds">
+        <source src="/media/handoff-sales.mp4" type="video/mp4">
+      </video>
+      <button class="vsnd" id="vsnd" type="button">&#128264; Tap for sound</button>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What you get</p>
+    <h2 class="big">Open it and see <em>your day.</em></h2>
+    <p class="muted">No pile of chats, files and tools to keep track of. These are the real screens, shown with a made-up bakery.</p>
+    <img class="wide" src="app-today-wide.webp" width="1800" height="1172" loading="lazy" alt="The Handoff Today screen: what needs you, what is ready to send and what is done">
+    <div class="shots">
+      <figure class="only-phone"><img src="app-today.webp" width="780" height="1688" loading="lazy" alt="The Today screen on a phone"><figcaption><b>Your day</b>What needs you, what is ready and what is already done.</figcaption></figure>
+      <figure><img src="app-needs.webp" width="780" height="1688" loading="lazy" alt="The Needs you screen: three decisions, each with a suggested answer"><figcaption><b>You make the calls</b>It brings you only what you have to decide, with a suggested answer.</figcaption></figure>
+      <figure><img src="app-ready.webp" width="780" height="1688" loading="lazy" alt="The Ready to send screen: an email, a review reply and a post"><figcaption><b>Written, ready to send</b>Emails, review replies and posts in your voice. Read it, then press send.</figcaption></figure>
+      <figure><img src="app-chat.webp" width="780" height="1688" loading="lazy" alt="Asking the Posts helper for a post, then asking for a shorter one"><figcaption><b>Just say what you need</b>Ask like you would text a person. Want it shorter? Say so.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What it costs</p>
+    <h2 class="big">One price. <em>No setup fee.</em></h2>
+    <div class="plan">
+      <div class="price">$150 <small>a month</small></div>
+      <ul>
+        <li>We set it up with you on one call, on your own computer</li>
+        <li>Built around your business, your voice and your rules</li>
+        <li>We keep it tuned every month</li>
+        <li>Month to month. Cancel anytime with 30 days notice</li>
+      </ul>
+      <p class="muted">Plus your own Claude plan, the AI it runs on. You pay Anthropic for that separately, and we walk you through it on the setup call.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Try a piece of it</p>
+    <h2 class="big">Click around <em>yourself.</em></h2>
+    <p class="muted">A few jobs people hand off. These run on sample data and work on your phone.</p>
+    <div class="grid">
+      <div class="item"><p class="for">Any business</p><a class="demo" href="/week/"><img src="/week/og.jpg" width="1200" height="630" alt="" loading="lazy"><div><h3>Week of Content</h3><p>Hit one button and a whole week of posts fills in, in your voice or the style of a page you like.</p><span class="go">Try it &rarr;</span></div></a></div>
+      <div class="item"><p class="for">Coffee shops and local businesses</p><a class="demo" href="/spy/"><img src="/spy/og.jpg" width="1200" height="630" alt="" loading="lazy"><div><h3>Competitor Watch</h3><p>See what every competitor near you did this week, and get 3 moves to make every Monday.</p><span class="go">Try it &rarr;</span></div></a></div>
+      <div class="item"><p class="for">Contractors and trades</p><a class="demo" href="/paid/"><img src="/paid/og.jpg" width="1200" height="630" alt="" loading="lazy"><div><h3>Invoice Chaser</h3><p>See who owes you, who to chase first, and the reminder already written.</p><span class="go">Try it &rarr;</span></div></a></div>
+      <div class="item"><p class="for">Real estate agents</p><a class="demo" href="/listing/"><img src="/listing/og.jpg" width="1200" height="630" alt="" loading="lazy"><div><h3>One Listing, 10 Posts</h3><p>Drop in one listing and 10 pieces of marketing fan out, ready for your OK.</p><span class="go">Try it &rarr;</span></div></a></div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2 class="big">Tell us what eats <em>your week.</em></h2>
+    <p class="lede">Pick a time for a 30 minute call. We'll tell you what we'd set up for you, and you see it working before you buy.</p>
+    <div class="cta"><a class="btn" href="https://calendar.app.google/x9bPju4vi61FBud66" target="_blank" rel="noopener">Book a call &rarr;</a><a class="text" href="/get/?from=demos">Rather fill out a short form?</a></div>
+  </section>
+  <footer>Questions? Email gethandoff.ai@gmail.com</footer>
 </main>
 <script>
 // Bio and post links arrive as /demos/?utm_content=bio. Carry that into each demo so tour.js logs it, and count this page. No personal details.
@@ -95,6 +176,17 @@ header { padding-block: 56px 32px; display: grid; gap: 16px; }
   const source = new URLSearchParams(location.search).get('utm_content');
   if (source) document.querySelectorAll('a.demo').forEach(a => { a.href = a.getAttribute('href') + '?utm_content=' + encodeURIComponent(source); });
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) try { navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyKjlOzj3mMTQH7h-Zfn9RVoqlbDA0ZaeIy0lXaEQxHMpAaohFVYHPN29nLZRv7vBtKjQ/exec', JSON.stringify({ event: 'step', visit: Math.random().toString(36).slice(2, 10), step: 'demos:open', source: source || 'direct' })); } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('salesVid'), b=document.getElementById('vsnd');
+  if(!v) return;
+  var go=function(){ v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(v.paused) go(); } else if(!v.paused && v.muted){ v.pause(); } }); },{threshold:.35}).observe(v);
+  } else go();
+  b.addEventListener('click',function(){ v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; go(); b.hidden=true; });
 })();
 </script>
 </body></html>
