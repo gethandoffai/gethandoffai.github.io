@@ -202,7 +202,7 @@ td .was{color:var(--grey);text-decoration:line-through;margin-right:6px;font-wei
     </section>
     <section class="card" id="drafts">
       <div class="hd"><h2>Drafts, ready for your OK</h2></div>
-      <div class="sub">Written in Juniper Coffee's voice and colors. Approve, edit, or let them post on their own.</div>
+      <div class="sub">Written in Juniper Coffee's voice and colors. Approve or edit each one, then post it yourself.</div>
       <div class="drafts">
         <div class="dr" id="d1" style="--c:#e5484d">
           <div class="kind"><i></i>Post + story · for move 1</div>
@@ -291,7 +291,7 @@ const approved = {};
 function setApproved(id, on){
   approved[id] = on; const r = $('#' + id + ' .row'), b = r.querySelector('[data-ap]');
   b.className = 'btn ' + (on ? 'ok' : 'pri'); b.textContent = on ? 'Approved ✓' : 'Approve';
-  r.querySelector('small').textContent = on ? ({ d1:'Mon 1:30 PM', d2:'Posts Wed 9 AM', d3:'Tue 11 AM' })[id] : '';
+  r.querySelector('small').textContent = on ? ({ d1:'Mon 1:30 PM', d2:'Wed 9 AM', d3:'Tue 11 AM' })[id] : '';
   renderWeek();
 }
 let toastT;

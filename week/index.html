@@ -212,7 +212,7 @@ const POSTS = [
 const MOVES = [
   ['#c9771e','Post more behind the scenes','Your 5am dough reel got 4 times the views of your other posts last week. Two more are on this week\'s calendar.'],
   ['#2f9e5b','Keep posting prices','Posts that show the price got the most replies, so every post this week says it.'],
-  ['#4f7bff','Push tart preorders on Friday','Friday posts brought in the most orders last month. This one goes out at 10 AM.'],
+  ['#4f7bff','Push tart preorders on Friday','Friday posts brought in the most orders last month. This one is planned for 10 AM.'],
 ];
 const state = { shown:0, sel:0, ok:{}, built:false };
 const tile = (p, i) => `<button class="tile ${state.sel === i ? 'sel' : ''}" id="p${i}" data-p="${i}"><div class="pv" style="background-image:linear-gradient(#0000 35%,#000000c4),url(cal/${p.img}.jpg)">${/REEL|VIDEO/.test(p.k) ? '<span class="play">▶</span>' : ''}<small>${p.k}</small><strong>${p.h}</strong></div><div class="mt">${p.t}<i class="${state.ok[i] ? 'ok' : ''}">${state.ok[i] ? 'Approved' : 'Needs OK'}</i></div></button>`;

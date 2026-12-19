@@ -196,7 +196,7 @@ const MOVES = [
   ['#e8962e','Nudge people who signed up but never played','On your real list it would find who is still waiting for a game and match them by skill, schedule and vibe.'],
   ['#2f9e5b','Post the week with spots still open','It would turn this week\'s games into a post in your voice, ready for your OK.'],
 ];
-const state = { sel:'g1', filled:{}, sent:{}, auto:false };
+const state = { sel:'g1', filled:{}, sent:{} };
 function renderBoard(){
   $('#cols').innerHTML = GAMES.map(g => `<div class="col"><h3>${g.when}</h3><small class="gname">${g.name} · ${g.level}</small>${g.spots.map(s => {
     if (typeof s !== 'string') return `<div class="sl"><span class="t">${s[1]}</span><b>${s[0]}</b><small>In</small></div>`;
@@ -211,8 +211,8 @@ function renderDetail(){
   $('#detail').innerHTML = `<div class="dt-h"><div><h2>${g.when} · ${g.name}</h2><div class="sub" style="margin:2px 0 0">${g.level} · sample game</div></div><div class="big">${f ? 'Full' : '1 spot'}<small>${f ? 'Filled' : 'Open'}</small></div></div>
     <div class="grid2"><div><h3 style="margin:0 0 8px;font:600 13px var(--display)">Who fits it</h3><ul class="who">${CANDS[id].map((c, i) => `<li class="${i ? '' : 'pick'}"><i>${c[0]}</i><div><b>${c[1]}</b><small>${c[2]}</small></div></li>`).join('')}</ul></div>
     <div><div class="msg" id="mText"><span class="lab">Invite · sample wording</span>${TEXT(id)}</div>
-      <div class="auto"><button class="sw ${state.auto ? 'on' : ''}" data-auto aria-label="Let this kind of invite go out on its own" aria-pressed="${state.auto}"></button><span>You decide which invites go out on their own and which wait for your OK. In this sample, this one ${state.auto ? 'goes out on its own' : 'waits for your OK'}.</span></div>
-      <div class="row"><button class="btn ${sent ? 'ok' : 'pri'}" id="apBtn" data-ap="${id}">${sent ? 'Sent ✓' : state.auto ? 'Send now' : 'Approve invite'}</button><button class="btn" data-next="${id}">Ask someone else</button></div></div></div>`;
+      <div class="auto"><span>This invite waits for your OK. Nothing goes out until you press send.</span></div>
+      <div class="row"><button class="btn ${sent ? 'ok' : 'pri'}" id="apBtn" data-ap="${id}">${sent ? 'Sent ✓' : 'Send invite'}</button><button class="btn" data-next="${id}">Ask someone else</button></div></div></div>`;
 }
 $('#moves').innerHTML = MOVES.map(([c, h, p], i) => `<div class="mv" style="--c:${c}"><div class="n">${i + 1}</div><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 function all(){ renderBoard(); renderKpis(); renderDetail(); }
@@ -224,10 +224,9 @@ document.addEventListener('click', e => {
   if (c) { state.sel = c.dataset.gap; all(); $('#detail').scrollIntoView({ block:'center' }); return; }
   const a = e.target.closest('[data-ap]');
   if (a) { const id = a.dataset.ap, name = CANDS[id][0][1]; if (state.sent[id]) return; state.sent[id] = true; renderDetail(); toast(`Sample invite sent. ${name} says yes in a moment.`); setTimeout(() => { state.filled[id] = true; all(); toast(`${name} is in. ${GAMES[GAPS[id].game].when} has one less open spot.`); }, 1800); return; }
-  if (e.target.closest('[data-auto]')) { state.auto = !state.auto; renderDetail(); return; }
   const n = e.target.closest('[data-next]');
   if (n) { toast(`Next on the list: ${CANDS[n.dataset.next][1][1]}.`); return; }
-  if (e.target.closest('#stBtn')) { const b = $('#stBtn'); b.className = 'btn ok'; b.textContent = 'Approved ✓'; toast('Sample post scheduled for tonight at 6 PM.'); }
+  if (e.target.closest('#stBtn')) { const b = $('#stBtn'); b.className = 'btn ok'; b.textContent = 'Approved ✓'; toast('Sample post approved. It is ready for you to post.'); }
 });
 })();
 </script>
@@ -245,7 +244,7 @@ window.HANDOFF_DEMO = {
   steps: [
     { el: '#forbar', title: "Built for Ralli", body: 'Your Westwood pop-up and NoHo partnership, with made-up players and games. Takes about a minute.' },
     { el: '#board', title: 'Every open spot, in red', body: 'What this week could look like, with each game that still needs a player.' },
-    { el: '#detail', wait: '[data-ap]', waitMs: 600, title: 'It picks who fits and writes the invite', body: 'People from Friday\'s pop-up come first, matched by skill, schedule and vibe. You decide which invites go out on their own and which wait for your OK. Tap <b>Approve invite</b>.' },
+    { el: '#detail', wait: '[data-ap]', waitMs: 600, title: 'It picks who fits and writes the invite', body: 'People from Friday\'s pop-up come first, matched by skill, schedule and vibe. Every invite waits for your OK and you press send. Read it, then tap <b>Send invite</b>.' },
     { el: '#board', title: 'The spot turns green', body: "Maya is a sample player, so they say yes a moment later. The game fills and open spots go down. Want this for real?",
       enter: () => { const b = document.getElementById('apBtn'); if (b && !b.classList.contains('ok')) b.click(); } },
   ],
