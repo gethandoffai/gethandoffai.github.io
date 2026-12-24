@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get HQ on your Mac · Handoff</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Download HQ and let the Claude app set it up for you. About 10 minutes.">
+<meta name="theme-color" content="#161617">
+<link rel="icon" href="../mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #161617; --card: #1f1f21; --line: #2f2f33; --fg: #f2f2f3; --muted: #a3a5ab;
+  --blue: #4f7bff; --amber: #ffb347; --purple: #9a6cf0; --ink: #161617;
+  --display: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body); overflow-x: hidden; }
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.glow i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .2; }
+.glow i:nth-child(1) { width: 60vw; height: 60vw; left: -20vw; top: -10vw; background: var(--blue); }
+.glow i:nth-child(2) { width: 50vw; height: 50vw; right: -18vw; top: 30vh; background: var(--purple); opacity: .14; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+nav { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 21px/1 var(--display); text-decoration: none; letter-spacing: -.01em; }
+.brand img { width: 34px; height: 34px; }
+.back { font-size: 14px; color: var(--muted); text-decoration: none; }
+.label { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(38px, 6.5vw, 64px); line-height: 1.02; letter-spacing: -.04em; }
+h2 { font-weight: 700; font-size: clamp(24px, 3.6vw, 32px); line-height: 1.1; letter-spacing: -.02em; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+p { margin: 0; max-width: 60ch; }
+.muted { color: var(--muted); }
+header { padding-block: 56px 28px; display: grid; gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: grid; gap: 16px; min-width: 0; }
+.card.feat { border-color: var(--blue); }
+.get { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; padding-bottom: 40px; }
+.need { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; }
+.need li { padding-left: 24px; position: relative; }
+.need li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 2px; background: var(--amber); }
+.btn { display: flex; justify-content: center; align-items: center; gap: 10px; font: 600 17px/1 var(--body); text-decoration: none; border-radius: 12px; padding: 19px 22px; background: var(--blue); color: var(--ink); text-align: center; border: 0; cursor: pointer; width: 100%; }
+.btn.line { background: none; border: 1px solid var(--line); color: var(--fg); font-size: 16px; padding: 15px 20px; }
+.btn.ok { background: #2f9e5b; color: #fff; }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.fine { font-size: 14px; color: var(--muted); }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 48px; display: grid; gap: 14px; }
+.steps > li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 22px 74px; position: relative; display: grid; gap: 10px; min-width: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 22px; top: 20px; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: var(--ink); font: 700 17px/34px var(--display); text-align: center; }
+.steps b { font: 600 19px/1.3 var(--display); }
+.steps p { font-size: 15.5px; color: var(--muted); }
+.steps p strong { color: var(--fg); font-weight: 600; }
+details { font-size: 14px; color: var(--muted); }
+summary { cursor: pointer; }
+pre { white-space: pre-wrap; word-break: break-word; background: #141415; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 500 12.5px/1.5 var(--mono); color: var(--fg); max-height: 260px; overflow: auto; margin: 10px 0 0; }
+.help { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 40px; }
+.help .btn { width: auto; }
+footer { padding-block: 8px 56px; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) {
+  .get { grid-template-columns: 1fr; }
+  header { padding-block: 36px 22px; }
+  .card { padding: 22px; }
+  .steps > li { padding: 20px 18px 20px 64px; }
+  .steps > li::before { left: 16px; }
+  .help .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<nav><div class="wrap">
+  <a class="brand" href="/"><img src="../mark.png" alt="">Handoff</a>
+  <a class="back" href="/">gethandoff.net</a>
+</div></nav>
+<main class="wrap">
+  <header>
+    <p class="label">Get HQ</p>
+    <h1>HQ on your Mac, <em>in about ten minutes.</em></h1>
+    <p class="muted">You download it here, then the Claude app sets it up for you. No typing commands, no settings to dig through. If you get stuck, we jump on a call and finish it with you.</p>
+  </header>
+
+  <section class="get">
+    <div class="card feat">
+      <h2>Download HQ</h2>
+      <a class="btn" id="dl" href="#" download>Download HQ for Mac</a>
+      <p class="fine" id="dlNote">Version <span id="ver"></span> · about <span id="size"></span> MB · lands in your Downloads folder</p>
+    </div>
+    <div class="card">
+      <h2>What you need</h2>
+      <ul class="need">
+        <li>A Mac with an Apple chip (M1 or newer)</li>
+        <li>macOS 14 Sonoma or newer</li>
+        <li>The Claude app, signed in with a Claude Pro plan or higher</li>
+      </ul>
+      <p class="fine">Not sure which Mac you have? Apple menu, then About This Mac. It shows the chip and the macOS version.</p>
+    </div>
+  </section>
+
+  <h2 style="margin-bottom:18px">Set it up</h2>
+  <ol class="steps">
+    <li><b>Download HQ</b><p>Tap <strong>Download HQ for Mac</strong> above. It goes to your Downloads folder. If your Mac opens it into a folder by itself, that's fine, leave it.</p></li>
+    <li><b>Copy the setup message</b>
+      <p>This message tells Claude exactly how to set HQ up. You don't need to read it.</p>
+      <button class="btn line" id="copy" type="button">Copy setup message</button>
+      <details><summary>See the message</summary><pre id="msg"></pre></details>
+    </li>
+    <li><b>Paste it into the Claude app</b><p>Open the <strong>Claude</strong> app, go to the <strong>Code</strong> tab, paste the message and send it. Claude checks the download and installs HQ. It takes a few minutes and tells you when it's done. If it asks to use your Downloads folder, say yes.</p></li>
+    <li><b>Sign in to Claude</b><p>HQ opens by itself. Click <strong>Sign in to Claude</strong>, use the same account as your Claude app, then click <strong>Authorize</strong>.</p></li>
+    <li><b>Answer a few questions</b><p>HQ asks a few questions about you and your work, then sets itself up around you. About 5 minutes. That's it, you're in.</p></li>
+  </ol>
+
+  <section class="card help">
+    <div><h2>Stuck anywhere?</h2><p class="muted">Book a quick call and we'll finish it with you.</p></div>
+    <a class="btn line" href="https://calendar.app.google/x9bPju4vi61FBud66" target="_blank" rel="noopener">Book a call</a>
+  </section>
+</main>
+<footer class="wrap">HQ starts with your Mac and keeps running in the background. You can turn that off any time in System Settings, General, Login Items.</footer>
+<script>
+// One place to change per HQ release: version, file and its checksum always move together.
+const HQ = {
+  version: 'v0.14',
+  url: 'https://github.com/bradyfirenze/hq-app/releases/download/v0.14/HQ-Installer.zip',
+  sizeMB: 45,
+  sha256: 'c23fa35071f5ab593b8faaf37acade721c2c7d7d72ffb26505b6739b8063bf09'
+};
+document.getElementById('dl').href = HQ.url;
+document.getElementById('ver').textContent = HQ.version;
+document.getElementById('size').textContent = HQ.sizeMB;
+
+const MSG = `Install HQ on this Mac for me. I downloaded it from gethandoff.net/hq. HQ is a Mac app that runs Claude Code on my own Claude login, keeps running in the background and starts when my Mac starts (I can turn that off in System Settings, General, Login Items). Do every step yourself and don't ask me to open Terminal. These steps are for you, Claude:
+
+1. Make a new empty folder in my Downloads folder called "HQ-Install-<today's date>". If ~/Downloads/HQ-Installer.zip is there (take the newest if there are several), move it into that folder. If it isn't there (my browser may have unzipped it into a folder instead), download it into that folder yourself with \`curl -fL -o HQ-Installer.zip ${HQ.url}\` (about ${HQ.sizeMB} MB).
+2. Check it wasn't changed on the way: run \`shasum -a 256\` on the zip. It must be ${HQ.sha256}. If it doesn't match, stop, move the folder to the Trash and tell me. If it matches, unzip it in that folder with \`ditto -x -k HQ-Installer.zip .\`. Inside is a folder "HQ-Installer" with HQ.app, an HQ-App folder and install.sh.
+3. Read install.sh before you run it, and tell me in one line what it will do. Then run it: \`zsh install.sh\` from inside the HQ-Installer folder. It prints STEP lines; if any says "fail", stop and tell me what it said.
+4. When it says "HQ is installed", move the HQ-Install folder to the Trash, and any HQ-Installer folder or zip left in Downloads too.
+5. Then tell me, in plain words: "HQ is installed. In its window, click Sign in to Claude. Use the same account as your Claude app, then click Authorize. After that, HQ asks you a few questions and sets itself up around you (about 5 minutes)."
+
+Rules: no admin rights (no sudo), and never ask me for a password, a code or a token. Change nothing of mine beyond these steps. The sign-in is mine to click.`;
+document.getElementById('msg').textContent = MSG;
+
+const copyBtn = document.getElementById('copy');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(MSG); }
+  catch (e) {
+    const t = document.createElement('textarea'); t.value = MSG; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove();
+  }
+  copyBtn.textContent = 'Copied. Now paste it into Claude'; copyBtn.classList.add('ok');
+  setTimeout(() => { copyBtn.textContent = 'Copy setup message'; copyBtn.classList.remove('ok'); }, 4000);
+});
+</script>
+</body></html>

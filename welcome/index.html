@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're in · Handoff</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Thanks for joining Handoff. Here is what happens next.">
+<meta name="theme-color" content="#161617">
+<link rel="icon" href="../mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #161617; --card: #1f1f21; --line: #2f2f33; --fg: #f2f2f3; --muted: #a3a5ab;
+  --blue: #4f7bff; --amber: #ffb347; --purple: #9a6cf0; --ink: #161617;
+  --display: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body); overflow-x: hidden; }
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.glow i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .2; }
+.glow i:nth-child(1) { width: 60vw; height: 60vw; left: -20vw; top: -10vw; background: var(--blue); }
+.glow i:nth-child(2) { width: 50vw; height: 50vw; right: -18vw; top: 30vh; background: var(--purple); opacity: .14; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+nav { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 21px/1 var(--display); text-decoration: none; letter-spacing: -.01em; }
+.brand img { width: 34px; height: 34px; }
+.back { font-size: 14px; color: var(--muted); text-decoration: none; }
+.label { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(38px, 6.5vw, 64px); line-height: 1.02; letter-spacing: -.04em; }
+h2 { font-weight: 700; font-size: clamp(24px, 3.6vw, 32px); line-height: 1.1; letter-spacing: -.02em; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+p { margin: 0; max-width: 60ch; }
+.muted { color: var(--muted); }
+header { padding-block: 56px 28px; display: grid; gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: grid; gap: 16px; min-width: 0; }
+.card.feat { border-color: var(--blue); }
+.get { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; padding-bottom: 40px; }
+.need { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; }
+.need li { padding-left: 24px; position: relative; }
+.need li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 2px; background: var(--amber); }
+.btn { display: flex; justify-content: center; align-items: center; gap: 10px; font: 600 17px/1 var(--body); text-decoration: none; border-radius: 12px; padding: 19px 22px; background: var(--blue); color: var(--ink); text-align: center; border: 0; cursor: pointer; width: 100%; }
+.btn.line { background: none; border: 1px solid var(--line); color: var(--fg); font-size: 16px; padding: 15px 20px; }
+.btn.ok { background: #2f9e5b; color: #fff; }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.fine { font-size: 14px; color: var(--muted); }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 48px; display: grid; gap: 14px; }
+.steps > li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 22px 74px; position: relative; display: grid; gap: 10px; min-width: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 22px; top: 20px; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: var(--ink); font: 700 17px/34px var(--display); text-align: center; }
+.steps b { font: 600 19px/1.3 var(--display); }
+.steps p { font-size: 15.5px; color: var(--muted); }
+.steps p strong { color: var(--fg); font-weight: 600; }
+details { font-size: 14px; color: var(--muted); }
+summary { cursor: pointer; }
+pre { white-space: pre-wrap; word-break: break-word; background: #141415; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 500 12.5px/1.5 var(--mono); color: var(--fg); max-height: 260px; overflow: auto; margin: 10px 0 0; }
+.help { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 40px; }
+.help .btn { width: auto; }
+footer { padding-block: 8px 56px; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) {
+  .get { grid-template-columns: 1fr; }
+  header { padding-block: 36px 22px; }
+  .card { padding: 22px; }
+  .steps > li { padding: 20px 18px 20px 64px; }
+  .steps > li::before { left: 16px; }
+  .help .btn { width: 100%; }
+}
+
+.next { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; padding-bottom: 48px; }
+@media (max-width: 760px) { .next { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<nav><div class="wrap">
+  <a class="brand" href="/"><img src="../mark.png" alt="">Handoff</a>
+  <a class="back" href="/">gethandoff.net</a>
+</div></nav>
+<main class="wrap">
+  <header>
+    <p class="label">Payment received</p>
+    <h1>You're in. <em>Thanks for picking us.</em></h1>
+    <p class="muted">We'll email you within one business day to set it up on your real accounts. You can get HQ on your Mac right now, so it's ready when we talk.</p>
+  </header>
+  <section class="next">
+    <div class="card feat">
+      <h2>Get HQ on your Mac</h2>
+      <p class="muted">Download it and let the Claude app set it up for you. About ten minutes.</p>
+      <a class="btn" id="getHQ" href="/hq/">Get HQ on your Mac</a>
+    </div>
+    <div class="card">
+      <h2>Rather do it together?</h2>
+      <p class="muted">Book a quick call and we'll set it up with you.</p>
+      <a class="btn line" href="https://calendar.app.google/x9bPju4vi61FBud66" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Questions? Reply to our email or book a call.</footer>
+</body></html>
