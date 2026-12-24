@@ -118,7 +118,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 </main>
 
 <script>
-const QUALIFIED = ['Under $500', '$500 to $1,500', '$1,500+'];  // under $500 fits the $150 a month plan
+const QUALIFIED = ['Under $500', '$500 to $1,500', '$1,500+'];  // under $500 fits the $99 a month plan
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyKjlOzj3mMTQH7h-Zfn9RVoqlbDA0ZaeIy0lXaEQxHMpAaohFVYHPN29nLZRv7vBtKjQ/exec';
 const isQ = () => QUALIFIED.includes(answers.budget);
 const BRIEF = 'Optional details';
@@ -182,7 +182,7 @@ const count = document.getElementById('count');
 
 const PITCH = '<h1>Tell us what eats your week. We\'ll build the AI that handles it, before you buy.</h1>' +
   '<p class="sub">Takes about a minute. No AI experience needed.</p>' +
-  '<div class="deal"><b>Simple pricing</b><span>$150 a month. No setup fee.</span></div>';
+  '<div class="deal"><b>Simple pricing</b><span>Free for 7 days, then $99 a month. No setup fee.</span></div>';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const visible = () => STEPS.filter(s => !s.when || s.when());
