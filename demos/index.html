@@ -171,6 +171,8 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
   <footer>Questions? Email gethandoff.ai@gmail.com</footer>
 </main>
 <script>
+// First touch: remember the first outside link or tag that brought this browser here, so the lead form can say where a lead came from. No personal details.
+(function(){try{var q=new URLSearchParams(location.search),r=document.referrer?new URL(document.referrer).hostname:'',t=q.get('utm_content')||q.get('utm_source')||q.get('ref')||(r&&!/gethandoff\.net$/.test(r)?r:'');if(t&&!localStorage.getItem('ho_src'))localStorage.setItem('ho_src',t+' on '+location.pathname+' '+new Date().toISOString().slice(0,10));}catch(e){}})();
 // Bio and post links arrive as /demos/?utm_content=bio. Carry that into each demo so tour.js logs it, and count this page. No personal details.
 (() => {
   const source = new URLSearchParams(location.search).get('utm_content');

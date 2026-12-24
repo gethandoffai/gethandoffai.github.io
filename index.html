@@ -508,8 +508,11 @@ footer a:hover { color: var(--fg); }
 
 <script>
   const w = document.getElementById('weeks');
-  // Tag site visitors so the lead sheet shows they came from the landing page
+// First touch: remember the first outside link or tag that brought this browser here, so the lead form can say where a lead came from. No personal details.
+(function(){try{var q=new URLSearchParams(location.search),r=document.referrer?new URL(document.referrer).hostname:'',t=q.get('utm_content')||q.get('utm_source')||q.get('ref')||(r&&!/gethandoff\.net$/.test(r)?r:'');if(t&&!localStorage.getItem('ho_src'))localStorage.setItem('ho_src',t+' on '+location.pathname+' '+new Date().toISOString().slice(0,10));}catch(e){}})();
+  // Tag site visitors so the lead sheet shows they came from the landing page, and count the home visit by source
   document.querySelectorAll('[data-demo]').forEach(a => a.href = 'demo/?ad=site');
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) try { let src = 'direct'; try { src = localStorage.getItem('ho_src') || 'direct'; } catch (e) {} navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyKjlOzj3mMTQH7h-Zfn9RVoqlbDA0ZaeIy0lXaEQxHMpAaohFVYHPN29nLZRv7vBtKjQ/exec', JSON.stringify({ event: 'step', visit: Math.random().toString(36).slice(2, 10), step: 'home', source: src })); } catch (e) {}
   // ---- scroll motion ----
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {

@@ -72,7 +72,7 @@ p { margin: 0; max-width: 60ch; }
 .opt[aria-pressed="true"] .box::after { content: ""; width: 7px; height: 7px; background: var(--on-accent); border-radius: inherit; }
 label { font-weight: 600; font-size: 15px; display: block; margin-bottom: 8px; }
 label small { font-weight: 400; color: var(--muted); }
-input[type=text], input[type=email], input[type=tel], input[type=url], textarea {
+input[type=text], input[type=email], input[type=tel], input[type=url], textarea, select {
   width: 100%; font: 17px/1.45 var(--body); color: var(--fg); background: var(--field);
   border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px;
 }
@@ -157,7 +157,11 @@ const STEPS = [
 const answers = { tools: [] };
 // Which ad or link sent them: ?ad=04 or utm tags on the link
 const qs = new URLSearchParams(location.search);
+// First touch: remember the first outside link or tag that brought this browser here, so the lead form can say where a lead came from. No personal details.
+(function(){try{var q=new URLSearchParams(location.search),r=document.referrer?new URL(document.referrer).hostname:'',t=q.get('utm_content')||q.get('utm_source')||q.get('ref')||(r&&!/gethandoff\.net$/.test(r)?r:'');if(t&&!localStorage.getItem('ho_src'))localStorage.setItem('ho_src',t+' on '+location.pathname+' '+new Date().toISOString().slice(0,10));}catch(e){}})();
 answers.source = qs.get('ad') || qs.get('utm_content') || qs.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direct');
+// Add the first outside link that brought them (saved by any Handoff page), so 'site' leads still show where they started
+try { const first = localStorage.getItem('ho_src'); if (first && first.split(' on ')[0] !== answers.source) answers.source += ' | first: ' + first; } catch (e) {}
 let cur = 'task';
 
 // Test copies on this computer never send real leads or step counts
@@ -275,7 +279,9 @@ function render() {
       '<div><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email" value="' + v('email') + '"></div>' +
       '<div><label for="f-phone">Phone <small>(optional)</small></label><input type="tel" id="f-phone" autocomplete="tel" value="' + v('phone') + '"></div>' +
       '<div><label for="f-website">Website or Instagram <small>(optional)</small></label><input type="text" id="f-website" value="' + v('website') + '"></div>' +
+      '<div><label for="f-heard">How did you find us? <small>(optional)</small></label><select id="f-heard">' + '<option value="">Pick one</option>' + '<option'+(answers.heard==='Instagram'?' selected':'')+'>Instagram</option>' + '<option'+(answers.heard==='Facebook'?' selected':'')+'>Facebook</option>' + '<option'+(answers.heard==='Google search'?' selected':'')+'>Google search</option>' + '<option'+(answers.heard==='A message from Handoff'?' selected':'')+'>A message from Handoff</option>' + '<option'+(answers.heard==='A friend told me'?' selected':'')+'>A friend told me</option>' + '<option'+(answers.heard==='Craigslist'?' selected':'')+'>Craigslist</option>' + '<option'+(answers.heard==='Something else'?' selected':'')+'>Something else</option>' + '</select></div>' +
       '</div><p class="err" id="err"></p>' + nav(true, 'Send');
+    document.getElementById('f-heard').onchange = e => { answers.heard = e.target.value; };
     ['name', 'email', 'phone', 'website'].forEach(k => {
       const el = document.getElementById('f-' + k);
       el.oninput = () => { answers[k] = el.value.trim(); };
@@ -333,7 +339,9 @@ function submit() {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(answers.email || '')) return err.textContent = 'That email doesn\'t look right. Check it and try again.';
   err.textContent = '';
   next.disabled = true; next.textContent = 'Sending...';
-  send(payload(), res => { answers.result = res; go(); }, () => {
+  const pl = payload();
+  if (answers.heard) pl.source = (pl.source || answers.source) + ' | heard: ' + answers.heard;
+  send(pl, res => { answers.result = res; go(); }, () => {
     next.disabled = false; next.textContent = 'Send';
     err.textContent = 'Something went wrong sending your answers. Try again in a moment.';
   });

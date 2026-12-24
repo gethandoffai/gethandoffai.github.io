@@ -12,6 +12,8 @@ const remember = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} }
 const seen = () => { try { return localStorage.getItem(SEEN) === '1'; } catch (e) { return false; } };
 
 // Step counts for the funnel, same beacon as the get page: demo:open, demo:3, demo:close, demo:cta, demo:book, demo:ask, demo:capture, demo:contact, demo:prices. No personal details.
+// First touch: remember the first outside link or tag that brought this browser here, so the lead form can say where a lead came from. No personal details.
+(function(){try{var q=new URLSearchParams(location.search),r=document.referrer?new URL(document.referrer).hostname:'',t=q.get('utm_content')||q.get('utm_source')||q.get('ref')||(r&&!/gethandoff\.net$/.test(r)?r:'');if(t&&!localStorage.getItem('ho_src'))localStorage.setItem('ho_src',t+' on '+location.pathname+' '+new Date().toISOString().slice(0,10));}catch(e){}})();
 const FUNNEL = 'https://script.google.com/macros/s/AKfycbyKjlOzj3mMTQH7h-Zfn9RVoqlbDA0ZaeIy0lXaEQxHMpAaohFVYHPN29nLZRv7vBtKjQ/exec';
 const visit = Math.random().toString(36).slice(2, 10);
 const source = new URLSearchParams(location.search).get('utm_content') || 'direct';
