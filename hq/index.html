@@ -107,13 +107,13 @@ footer { padding-block: 8px 56px; font-size: 14px; color: var(--muted); }
 
   <h2 style="margin-bottom:18px">Set it up</h2>
   <ol class="steps">
-    <li><b>Download HQ</b><p>Tap <strong>Download HQ for Mac</strong> above. It goes to your Downloads folder. If your Mac opens it into a folder by itself, that's fine, leave it.</p></li>
+    <li><b>Download HQ</b><p>Tap <strong>Download HQ for Mac</strong> above. It goes to your Downloads folder. You don't need to open it: Claude takes it from here.</p></li>
     <li><b>Copy the setup message</b>
       <p>This message tells Claude exactly how to set HQ up. You don't need to read it.</p>
       <button class="btn line" id="copy" type="button">Copy setup message</button>
       <details><summary>See the message</summary><pre id="msg"></pre></details>
     </li>
-    <li><b>Paste it into the Claude app</b><p>Open the <strong>Claude</strong> app, go to the <strong>Code</strong> tab, paste the message and send it. Claude checks the download and installs HQ. It takes a few minutes and tells you when it's done. If it asks to use your Downloads folder, say yes.</p></li>
+    <li><b>Paste it into the Claude app</b><p>Open the <strong>Claude</strong> app, go to the <strong>Code</strong> tab, paste the message and send it. Claude fetches its own fresh copy, checks it's the real one, installs HQ and tidies up after itself. It takes a few minutes and tells you when it's done.</p></li>
     <li><b>Sign in to Claude</b><p>HQ opens by itself. Click <strong>Sign in to Claude</strong>, use the same account as your Claude app, then click <strong>Authorize</strong>.</p></li>
     <li><b>Answer a few questions</b><p>HQ asks a few questions about you and your work, then sets itself up around you. About 5 minutes. That's it, you're in.</p></li>
   </ol>
@@ -136,12 +136,12 @@ document.getElementById('dl').href = HQ.url;
 document.getElementById('ver').textContent = HQ.version;
 document.getElementById('size').textContent = HQ.sizeMB;
 
-const MSG = `Install HQ on this Mac for me. I downloaded it from gethandoff.net/hq. HQ is a Mac app that runs Claude Code on my own Claude login, keeps running in the background and starts when my Mac starts (I can turn that off in System Settings, General, Login Items). Do every step yourself and don't ask me to open Terminal. These steps are for you, Claude:
+const MSG = `Install HQ on this Mac for me. HQ is a Mac app I'm getting from Handoff (gethandoff.net/hq). It runs Claude Code on my own Claude login, keeps running in the background and starts when my Mac starts (I can turn that off in System Settings, General, Login Items). Do every step yourself and don't ask me to open Terminal. These steps are for you, Claude:
 
-1. Make a new empty folder in my Downloads folder called "HQ-Install-<today's date>". If ~/Downloads/HQ-Installer.zip is there (take the newest if there are several), move it into that folder. If it isn't there (my browser may have unzipped it into a folder instead), download it into that folder yourself with \`curl -fL -o HQ-Installer.zip ${HQ.url}\` (about ${HQ.sizeMB} MB).
+1. Make a new empty folder in my Downloads folder called "HQ-Install-<today's date>". Download HQ into it yourself with \`curl -fL -o HQ-Installer.zip ${HQ.url}\` (about ${HQ.sizeMB} MB). Don't use a copy my browser downloaded: a browser may open the zip by itself before you can check it.
 2. Check it wasn't changed on the way: run \`shasum -a 256\` on the zip. It must be ${HQ.sha256}. If it doesn't match, stop, move the folder to the Trash and tell me. If it matches, unzip it in that folder with \`ditto -x -k HQ-Installer.zip .\`. Inside is a folder "HQ-Installer" with HQ.app, an HQ-App folder and install.sh.
 3. Read install.sh before you run it, and tell me in one line what it will do. Then run it: \`zsh install.sh\` from inside the HQ-Installer folder. It prints STEP lines; if any says "fail", stop and tell me what it said.
-4. When it says "HQ is installed", move the HQ-Install folder to the Trash, and any HQ-Installer folder or zip left in Downloads too.
+4. When it says "HQ is installed", move the HQ-Install folder (with the zip inside) to the Trash. Also move any HQ-Installer.zip or HQ-Installer folder my browser left in Downloads to the Trash.
 5. Then tell me, in plain words: "HQ is installed. In its window, click Sign in to Claude. Use the same account as your Claude app, then click Authorize. After that, HQ asks you a few questions and sets itself up around you (about 5 minutes)."
 
 Rules: no admin rights (no sudo), and never ask me for a password, a code or a token. Change nothing of mine beyond these steps. The sign-in is mine to click.`;
