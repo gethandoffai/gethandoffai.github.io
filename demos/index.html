@@ -86,6 +86,8 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
 .btn:focus-visible, .vsnd:focus-visible, .text:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .text { color: var(--fg); font-size: 15px; text-underline-offset: 4px; }
 .btn { display: inline-flex; font: 600 16px/1 var(--body); text-decoration: none; border-radius: 12px; padding: 17px 22px; background: var(--blue); color: var(--ink); }
+.btn.start { border-radius: 999px; background: #0d6fc2; color: #fff; font-weight: 650; box-shadow: 0 10px 24px -10px #0d6fc2, inset 0 1px 0 rgb(255 255 255/.35); }
+.need { font-size: 13px; color: var(--muted); flex-basis: 100%; }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   header { padding-block: 32px 24px; }
@@ -110,7 +112,7 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
     <p class="label">For small business owners</p>
     <h1>AI help for your business, <span class="hl">all in one place.</span></h1>
     <p class="lede">Handoff is an AI assistant we set up for you. It helps with replies, posts, research and the busywork, so you don't have to learn anything new.</p>
-    <div class="cta"><a class="btn" href="https://calendar.app.google/x9bPju4vi61FBud66" target="_blank" rel="noopener">Book a call &rarr;</a><p class="note">Try it free for 7 days. Card needed to start, then $99 a month. Cancel before day 8 and you pay nothing. No setup fee.</p></div>
+    <div class="cta"><a class="btn start" href="https://buy.stripe.com/00wdR9gRw34U3Td6D52oE0e">Start now &rarr;</a><a class="btn" href="https://calendar.app.google/x9bPju4vi61FBud66" target="_blank" rel="noopener">Book a call &rarr;</a><p class="need">What you need: a Mac with an Apple chip, macOS 14 or newer, the Claude app and a Claude Pro plan (about $20 a month).</p><p class="note">Try it free for 7 days. Card needed to start, then $99 a month. Cancel before day 8 and you pay nothing. No setup fee.</p></div>
   </header>
 
   <section class="vid">
@@ -149,6 +151,7 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
         <li>Month to month. After the trial, cancel anytime with 30 days notice</li>
       </ul>
       <p class="muted">Plus your own Claude plan, the AI it runs on. You pay Anthropic for that separately, and we walk you through it on the setup call.</p>
+      <div class="cta"><a class="btn start" href="https://buy.stripe.com/00wdR9gRw34U3Td6D52oE0e">Start your free 7 days &rarr;</a><p class="need">What you need: a Mac with an Apple chip, macOS 14 or newer, the Claude app and a Claude Pro plan (about $20 a month).</p></div>
     </div>
   </section>
 
