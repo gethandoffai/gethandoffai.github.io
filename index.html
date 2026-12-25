@@ -51,6 +51,14 @@ h3{font-size:19px;margin-bottom:6px}
 details{padding:18px 22px;margin-bottom:10px}summary{font-weight:650;cursor:pointer;list-style:none}summary::after{content:"+";float:right;opacity:.6}details[open] summary::after{content:"\2212"}details p{margin-top:10px;color:var(--sub)}
 .foot{max-width:1140px;margin:22px auto 30px;padding:18px 26px;display:flex;gap:22px;font-size:14px;border-radius:999px}.foot span{margin-right:auto}
 .phone{border-radius:44px;padding:9px;background:#111;box-shadow:0 30px 70px -20px rgb(0 0 0/.6)}.phone img{display:block;width:100%;border-radius:36px}
+.scr{position:relative;background:#fbf6f0;border-radius:36px;overflow:hidden;container-type:inline-size}.scr img{border-radius:0!important;width:calc(100% + 4px)!important;margin-left:-2px;max-width:none}
+.sb{position:relative;height:13.5cqw;display:flex;align-items:center;justify-content:space-between;padding:0 7cqw 0 9cqw;color:#111;background:#fbf6f0}
+.sbt{font:600 4.3cqw/1 -apple-system,"SF Pro Text",Inter,sans-serif;letter-spacing:-.01em;width:14cqw;text-align:center}
+.di{position:absolute;left:50%;top:2.9cqw;width:31cqw;height:9.2cqw;margin-left:-15.5cqw;background:#000;border-radius:999px}
+.sbi{display:flex;align-items:center;gap:1.6cqw}.sbi svg{height:3cqw;width:auto;fill:currentColor}.sbi svg:last-child{height:3.2cqw}
+.shot{overflow:hidden;background:#fbf6f0;container-type:inline-size}.shot img{display:block;width:calc(100% + 4px);margin-left:-2px;max-width:none}
+.topcap{display:none}
+@media(max-width:860px){.topcap{display:block;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:10;background:rgb(222 237 248/.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.nav{top:calc(env(safe-area-inset-top,0px) + 10px)}}
 .win{padding:10px;border-radius:22px}.win img{display:block;width:100%;border-radius:14px}
 .pill{display:inline-block;margin-top:10px;background:#2f6f50;color:#fff;font-size:13px;font-weight:650;padding:7px 13px;border-radius:999px}
 small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
@@ -79,6 +87,7 @@ small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
 }</style>
 </head>
 <body>
+<div class="topcap"></div>
 <div class="bg"></div>
 <header class="nav glass"><a class="logo" href="/"><img src="mark.png" alt="">Handoff</a>
 <nav><a href="#how">How it works</a><a href="#steps">Steps</a><a href="#price">Pricing</a><a href="#faq">FAQ</a></nav>
@@ -87,16 +96,16 @@ small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
 <p class="lead">We set up an AI team for your small business, in one app on your Mac. It drafts the replies, the posts and the busywork in your voice. Nothing goes out until you tap yes.</p><div class="cta"><a class="btn" href="https://buy.stripe.com/00wdR9gRw34U3Td6D52oE0e">Start now &rarr;</a></div>
 <p class="fine">Free for 7 days, then $99 a month. Card needed to start. Cancel before day 8 and you pay nothing. No setup fee.</p></div>
    <div class="stageB"><div class="float f1 glass"><small>Inquiries &middot; 8:12 am</small><b>Owen T. wants a cake tasting</b><span class="pill">Book Thu 2:30</span></div>
-   <div class="phone"><img src="look/phone-today.jpg" alt="Today screen on a phone"></div>
+   <div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><span class="sbt">9:41</span><i class="di"></i><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.8 10.8 0 0 0 8 .4C5.1.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.3 7.3 0 0 0 8 4c-1.9 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill-opacity=".45"/></svg></span></div><img src="look/phone-today-flat.jpg" alt="Today screen on a phone"></div></div>
    <div class="float f2 glass"><small>Posts</small><b>3 posts ready for this week</b><span class="pill">Looks good</span></div></div></section><section id="how" class="sec"><div class="glass panel">
 <p class="eyebrow">How it works</p><h2>Your goals. Their work. Your tap.</h2>
 <div class="three">
  <div class="card glass2"><div class="num">1</div><h3>Tell it your goals</h3><p>Say it the way you'd tell a friend.</p>
   <div class="chips"><span>Book more tastings</span><span>Post 3 times a week</span><span>Answer every review</span></div></div>
  <div class="card glass2"><div class="num">2</div><h3>Your team works</h3><p>Helpers draft the replies, plan the posts and catch the follow ups, using your prices and your rules.</p>
-  <img class="shot" loading="lazy" src="look/phone-ready.jpg" alt="Ready to send screen in the sample bakery app"></div>
+  <div class="shot"><div class="sb" aria-hidden="true"><span class="sbt">9:41</span><i class="di"></i><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.8 10.8 0 0 0 8 .4C5.1.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.3 7.3 0 0 0 8 4c-1.9 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill-opacity=".45"/></svg></span></div><img loading="lazy" src="look/phone-ready-flat.jpg" alt="Ready to send screen in the sample bakery app"></div></div>
  <div class="card glass2"><div class="num">3</div><h3>You tap yes</h3><p>Each one comes with a suggested answer. Tap yes, change it, or call them yourself.</p>
-  <img class="shot" loading="lazy" src="look/phone-needs.jpg" alt="Needs you screen in the sample bakery app"></div>
+  <div class="shot"><div class="sb" aria-hidden="true"><span class="sbt">9:41</span><i class="di"></i><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.8 10.8 0 0 0 8 .4C5.1.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.3 7.3 0 0 0 8 4c-1.9 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill-opacity=".45"/></svg></span></div><img loading="lazy" src="look/phone-needs-flat.jpg" alt="Needs you screen in the sample bakery app"></div></div>
 </div>
 <p class="note">Sample bakery shown. Examples, not real customers. It drafts, you press send.</p>
 </div></section><section id="steps" class="sec"><div class="glass panel">
