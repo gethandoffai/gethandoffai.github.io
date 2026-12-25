@@ -87,7 +87,8 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
 .text { color: var(--fg); font-size: 15px; text-underline-offset: 4px; }
 .btn { display: inline-flex; font: 600 16px/1 var(--body); text-decoration: none; border-radius: 12px; padding: 17px 22px; background: var(--blue); color: var(--ink); }
 .btn.start { border-radius: 999px; background: #0d6fc2; color: #fff; font-weight: 650; box-shadow: 0 10px 24px -10px #0d6fc2, inset 0 1px 0 rgb(255 255 255/.35); }
-.need { font-size: 13px; color: var(--muted); flex-basis: 100%; }
+.need { font-size: 13px; color: var(--muted); flex-basis: 100%; max-width: 60ch; }
+.cta .need { flex: 0 0 100%; }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   header { padding-block: 32px 24px; }
