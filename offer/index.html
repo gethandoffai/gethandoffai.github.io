@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Handoff price</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161617">
+<link rel="icon" href="../mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* The page every lead lands on after the form (and every ladder email links to). The timer comes from the server: never resets. */
+:root {
+  --bg: #161617; --card: #1f1f21; --line: #2f2f33; --fg: #f2f2f3; --muted: #a3a5ab;
+  --blue: #4f7bff; --amber: #ffb347; --purple: #9a6cf0; --red: #ff5a5a; --ink: #161617;
+  --display: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body); overflow-x: hidden; }
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.glow i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .2; }
+.glow i:nth-child(1) { width: 60vw; height: 60vw; left: -20vw; top: -10vw; background: var(--blue); }
+.glow i:nth-child(2) { width: 50vw; height: 50vw; right: -18vw; top: 30vh; background: var(--purple); opacity: .14; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+nav { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+nav .wrap { display: flex; align-items: center; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 21px/1 var(--display); text-decoration: none; color: inherit; letter-spacing: -.01em; }
+.brand img { width: 32px; height: 32px; }
+.label { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font: 700 clamp(34px, 5.6vw, 58px)/1.04 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; padding-block: 44px 28px; }
+.left { display: grid; gap: 18px; min-width: 0; }
+.lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lines li { display: flex; gap: 12px; align-items: baseline; }
+.lines li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); transform: translateY(-2px); }
+.shot { margin: 0; min-width: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+.offer { background: var(--card); border: 1px solid var(--amber); border-radius: 22px; padding: 26px; display: grid; gap: 14px; margin-bottom: 56px; }
+.offer.late { border-color: var(--line); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.price { font: 700 clamp(38px, 6vw, 52px)/1 var(--display); letter-spacing: -.03em; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.price s { color: var(--red); font-size: .62em; font-weight: 600; text-decoration-thickness: 3px; }
+.price small { font: 500 17px/1 var(--body); color: var(--muted); letter-spacing: 0; }
+.timer { font: 600 15px/1.2 var(--mono); background: rgba(255,179,71,.12); color: var(--amber); border: 1px solid rgba(255,179,71,.35); border-radius: 999px; padding: 9px 14px; white-space: nowrap; }
+.timer b { font-size: 18px; }
+.fine { font-size: 14px; color: var(--muted); max-width: 62ch; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn { display: flex; justify-content: center; align-items: center; gap: 10px; font: 600 16px/1.2 var(--body); text-decoration: none; border-radius: 12px; padding: 17px 20px; background: var(--amber); color: var(--ink); text-align: center; border: 0; cursor: pointer; }
+.btn.line { background: none; border: 1px solid var(--line); color: var(--fg); }
+.btn:hover { filter: brightness(1.08); }
+.loading { opacity: .35; }
+@media (max-width: 820px) {
+  .grid { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+  .shot { order: 2; }
+  .btns { grid-template-columns: 1fr; }
+  .offer { padding: 20px; }
+}
+</style>
+</head><body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<nav><div class="wrap"><a class="brand" href="/"><img src="../mark.png" alt="">Handoff</a></div></nav>
+<main class="wrap">
+  <section class="grid">
+    <div class="left">
+      <p class="label" id="kicker">Your price</p>
+      <h1 id="title">Your AI helper, <em>set up for you.</em></h1>
+      <ul class="lines">
+        <li>It drafts your posts, replies and busywork in your voice.</li>
+        <li>It all happens in one app on your Mac. Nothing goes out until you tap yes.</li>
+        <li>We set it up for you, so there's nothing new to learn.</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img src="app.jpg" width="1400" height="911" alt="The Handoff app on a Mac: today's summary, a drafted post and the helpers for inquiries, posts, reviews and office work">
+      <figcaption>The real app, shown with a sample bakery.</figcaption>
+    </figure>
+  </section>
+
+  <section class="offer loading" id="offer" aria-live="polite">
+    <div class="top">
+      <p class="price" id="price"><s>$150</s>$99<small>a month</small></p>
+      <p class="timer" id="timer" hidden></p>
+    </div>
+    <p id="say">Start now: $99/mo after your free 7 days.</p>
+    <div class="btns">
+      <a class="btn" id="buy" href="#">Start now: $99/mo after your free 7 days</a>
+      <a class="btn line" id="book" href="#" target="_blank" rel="noopener">Book a 15 min call first</a>
+    </div>
+    <p class="fine" id="fine">Nothing is charged for 7 days. Cancel before day 8 and you pay nothing. Book a call and the $99 price waits for you until 24 hours after it.</p>
+    <p class="fine">What you need: a Mac with an Apple chip, macOS 14 or newer, the Claude app and a Claude Pro plan (about $20 a month).</p>
+  </section>
+</main>
+<script src="../ho.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = q.get('l') || HO.lead();
+  HO.setLead(id);
+  var $ = function (x) { return document.getElementById(x); };
+  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var lead = null, skew = 0, tick = null;
+
+  function link(base) {
+    var u = new URL(base);
+    if (lead && lead.email) u.searchParams.set('prefilled_email', lead.email);
+    if (lead && lead.id) u.searchParams.set('client_reference_id', lead.id);
+    return u.toString();
+  }
+  function left(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    return (h ? h + ':' + two(m) : m) + ':' + two(ss);
+  }
+  function show() {
+    var now = Date.now() + skew;
+    var call = lead && lead.callDeadline > now;
+    var open = lead && lead.deadline > now;
+    var cheap = call || open;
+    $('offer').classList.remove('loading');
+    $('offer').classList.toggle('late', !cheap);
+    $('book').href = HO.BOOK;
+    if (cheap) {
+      $('price').innerHTML = '<s>$150</s>$99<small>a month</small>';
+      $('buy').textContent = 'Start now: $99/mo after your free 7 days';
+      $('buy').href = link(HO.PAY99);
+      $('timer').hidden = false;
+      var end = call ? lead.callDeadline : lead.deadline;
+      $('timer').innerHTML = (call ? 'Your call price: ' : '$99 ends in ') + '<b>' + left(end - now) + '</b>';
+      $('say').textContent = call ? 'Your $99 price from our call holds until 24 hours after it. Start your free 7 days any time before then.'
+                                  : 'Start now: $99/mo after your free 7 days. After the timer runs out, the price goes back to $150.';
+      $('book').hidden = !!call;
+      $('fine').textContent = call ? 'Nothing is charged for 7 days. Cancel before day 8 and you pay nothing.'
+                                   : 'Nothing is charged for 7 days. Cancel before day 8 and you pay nothing. Book a call and the $99 price waits for you until 24 hours after it.';
+    } else {
+      $('price').innerHTML = '$150<small>a month</small>';
+      $('buy').textContent = 'Start now: $150/mo after your free 7 days';
+      $('buy').href = link(HO.PAY150);
+      $('timer').hidden = true;
+      $('book').hidden = false;
+      $('say').textContent = lead ? 'The 30 minute $99 price has run out. It\'s $150 a month now, free for 7 days first.' : 'Handoff is $150 a month, free for 7 days first.';
+      $('fine').textContent = 'Nothing is charged for 7 days. Cancel before day 8 and you pay nothing. Rather talk first? Book 15 minutes and we\'ll still do $99 a month, held until 24 hours after the call.';
+      if (tick) { clearInterval(tick); tick = null; }
+    }
+  }
+
+  function track(kind, extra) { if (lead) HO.post(Object.assign({ event: kind, l: lead.id, path: location.pathname }, extra || {})); }
+  $('buy').addEventListener('click', function () { track('click', { e: 'offer', u: $('buy').textContent.indexOf('$99') > -1 ? 'buy99' : 'buy150' }); });
+  $('book').addEventListener('click', function () { track('click', { e: 'offer', u: 'book' }); });
+
+  if (!/^[a-f0-9]{12,40}$/.test(id || '')) { show(); return; }
+  fetch(HO.ENDPOINT + '?a=offer&l=' + encodeURIComponent(id))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok) throw new Error(j.error);
+      lead = j; skew = j.now - Date.now();
+      if (j.first) { $('kicker').textContent = 'Your price, ' + j.first; }
+      if (q.get('q') === '1') $('book').textContent = 'Pick a time for a call first';
+      show();
+      tick = setInterval(show, 1000);
+      track('view');
+    })
+    .catch(function () { show(); });
+})();
+</script>
+</body></html>

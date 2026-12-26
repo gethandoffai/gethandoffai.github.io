@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Handoff</title><style>body{margin:0;background:#161617;color:#a3a5ab;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#f2f2f3}</style></head>
+<body><p>Opening... <a id="go" href="/">tap here if nothing happens</a></p>
+<script src="../ho.js"></script>
+<script>
+// Ladder email links land here: counts the click for this lead, then sends them on. Only our own places, never an outside address.
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('l'), e = (q.get('e') || '').slice(0, 8), u = q.get('u') || 'offer';
+  var ok = /^[a-f0-9]{12,40}$/.test(id || '');
+  HO.setLead(id);
+  var offer = '/offer/?l=' + encodeURIComponent(id || '');
+  var to = { offer: offer, call: HO.BOOK, demo: '/demos/', how: '/#how', home: '/' }[u] || offer;
+  if (ok) HO.post({ event: 'click', l: id, e: e, u: u });
+  var go = function (x) { document.getElementById('go').href = x; location.replace(x); };
+  if (u !== 'buy' || !ok) return setTimeout(function () { go(to); }, 150);
+  // Start button: straight to Stripe at the price they really have right now ($99 before the timer or call deadline, $150 after)
+  var done = false, timer = setTimeout(function () { if (!done) { done = true; go(offer); } }, 4000);
+  fetch(HO.ENDPOINT + '?a=offer&l=' + id).then(function (r) { return r.json(); }).then(function (j) {
+    if (done || !j.ok) throw 0;
+    done = true; clearTimeout(timer);
+    var cheap = j.now < j.deadline || j.now < (j.callDeadline || 0);
+    var s = new URL(cheap ? HO.PAY99 : HO.PAY150);
+    if (j.email) s.searchParams.set('prefilled_email', j.email);
+    s.searchParams.set('client_reference_id', id);
+    go(s.toString());
+  }).catch(function () { if (!done) { done = true; go(offer); } });
+})();
+</script></body></html>

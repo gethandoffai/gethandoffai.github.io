@@ -341,7 +341,13 @@ function submit() {
   next.disabled = true; next.textContent = 'Sending...';
   const pl = payload();
   if (answers.heard) pl.source = (pl.source || answers.source) + ' | heard: ' + answers.heard;
-  send(pl, res => { answers.result = res; go(); }, () => {
+  try { pl.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  send(pl, res => {
+    answers.result = res;
+    // Funnel (Dec 26): straight to their offer page with the 30 minute $99 timer; the call button sits on it
+    if (res.leadId && window.HO) { HO.setLead(res.leadId); location.href = '/offer/?l=' + res.leadId + (res.qualified ? '&q=1' : ''); return; }
+    go();
+  }, () => {
     next.disabled = false; next.textContent = 'Send';
     err.textContent = 'Something went wrong sending your answers. Try again in a moment.';
   });
@@ -360,5 +366,6 @@ function sendDetails() {
 
 render();
 </script>
+<script src="/ho.js"></script>
 </body>
 </html>

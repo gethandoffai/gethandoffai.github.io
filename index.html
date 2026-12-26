@@ -119,7 +119,7 @@ small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
 <div class="cta"><a class="btn" href="https://buy.stripe.com/00wdR9gRw34U3Td6D52oE0e">Start now &rarr;</a><p class="need">What you need: a Mac with an Apple chip, macOS 14 or newer, the Claude app and a Claude Pro plan (about $20 a month).</p></div>
 </div></section><section id="price" class="sec"><div class="glass panel price">
 <div><p class="eyebrow">Pricing</p><h2>One plan. No setup fee.</h2>
-<p class="big"><span>$99</span> a month</p><p class="fine">Free for 7 days, then $99 a month. Card needed to start. Cancel before day 8 and you pay nothing.</p></div>
+<p class="big"><span data-price99>$99</span> a month</p><p class="fine">Free for 7 days, then $99 a month. Card needed to start. Cancel before day 8 and you pay nothing.</p><div id="ho-signup" hidden style="margin-top:18px;border:1px solid #2f2f33;border-radius:16px;padding:18px;display:grid;gap:10px"><p style="font-weight:600;margin:0">Get $99/mo instead of $150</p><form style="display:flex;gap:10px;flex-wrap:wrap"><input name="email" type="email" required autocomplete="email" placeholder="you@business.com" aria-label="Your email" style="flex:1 1 220px;min-width:0;font:inherit;padding:14px;border-radius:12px;border:1px solid #2f2f33;background:#161617;color:#f2f2f3"><button class="btn" type="submit" style="border:0;cursor:pointer">Get $99/mo</button></form><p class="ho-msg" style="margin:0;font-size:14px;color:#a3a5ab">We hold $99 for 30 minutes, free for 7 days first. Unsubscribe any time.</p></div></div>
 <div><ul class="ticks">
  <li>Built around your business, your voice and your rules</li>
  <li>Set up with you on one call, on your own computer</li>
@@ -144,5 +144,6 @@ window.addEventListener('hashchange', function () {
   history.replaceState(null, '', location.pathname + location.search);
 });
 </script>
+<script src="/ho.js"></script>
 </body>
 </html>
