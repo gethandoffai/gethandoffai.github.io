@@ -72,10 +72,16 @@
         btn.disabled = true; btn.textContent = 'Saving...';
         var src = ''; try { src = localStorage.getItem('ho_src') || ''; } catch (e) {}
         var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-        fetch(HO.ENDPOINT, { method: 'POST', body: JSON.stringify({ event: 'signup', email: email, tz: tz, source: 'site ' + location.pathname + (src ? ' | first: ' + src : '') }) })
+        var b = ''; try { b = localStorage.getItem('ho_b') || ''; if (!b) { b = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('ho_b', b); } } catch (e) {}
+        var hp = f.querySelector('[name=website]');  // hidden box only bots fill
+        fetch(HO.ENDPOINT, { method: 'POST', body: JSON.stringify({ event: 'signup', email: email, tz: tz, b: b, website: hp ? hp.value : '', source: 'site ' + location.pathname + (src ? ' | first: ' + src : '') }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            if (!j.ok || !j.result.leadId) throw new Error();
+            if (j.ok && j.result && j.result.checkEmail) {  // already signed up: no offer page for a typed-in address
+              f.hidden = true; msg.textContent = 'Thanks! That email is already on our list, so watch your inbox for our note.'; return;
+            }
+            if (!j.ok) { btn.disabled = false; btn.textContent = 'Get $99/mo'; msg.textContent = /Too many|full for today/.test(j.error || '') ? j.error : 'Something went wrong. Try again in a moment.'; return; }
+            if (!j.result.leadId) throw new Error();
             HO.setLead(j.result.leadId);
             location.href = '/offer/?l=' + j.result.leadId;
           })
