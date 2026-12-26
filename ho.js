@@ -78,7 +78,7 @@
           .then(function (r) { return r.json(); })
           .then(function (j) {
             if (j.ok && j.result && j.result.checkEmail) {  // already signed up: no offer page for a typed-in address
-              f.hidden = true; msg.textContent = 'Thanks! That email is already on our list, so watch your inbox for our note.'; return;
+              f.style.display = 'none'; msg.textContent = 'Thanks! That email is already on our list, so watch your inbox for our note.'; return;
             }
             if (!j.ok) { btn.disabled = false; btn.textContent = 'Get $99/mo'; msg.textContent = /Too many|full for today/.test(j.error || '') ? j.error : 'Something went wrong. Try again in a moment.'; return; }
             if (!j.result.leadId) throw new Error();
