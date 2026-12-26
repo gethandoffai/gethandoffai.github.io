@@ -93,7 +93,7 @@ p { margin: 0; }
     <p id="say">Start now: $99/mo after your free 7 days.</p>
     <div class="btns">
       <a class="btn" id="buy" href="#">Start now: $99/mo after your free 7 days</a>
-      <a class="btn line" id="book" href="#" target="_blank" rel="noopener">Book a 15 min call first</a>
+      <a class="btn line" id="book" href="#" target="_blank" rel="noopener">Book a 30 min call first</a>
     </div>
     <p class="fine" id="fine">Nothing is charged for 7 days. Cancel before day 8 and you pay nothing. Book a call and the $99 price waits for you until 24 hours after it.</p>
     <p class="fine">What you need: a Mac with an Apple chip, macOS 14 or newer, the Claude app and a Claude Pro plan (about $20 a month).</p>
@@ -147,7 +147,7 @@ p { margin: 0; }
       $('timer').hidden = true;
       $('book').hidden = false;
       $('say').textContent = lead ? 'The 30 minute $99 price has run out. It\'s $150 a month now, free for 7 days first.' : 'Handoff is $150 a month, free for 7 days first.';
-      $('fine').textContent = 'Nothing is charged for 7 days. Cancel before day 8 and you pay nothing. Rather talk first? Book 15 minutes and we\'ll still do $99 a month, held until 24 hours after the call.';
+      $('fine').textContent = 'Nothing is charged for 7 days. Cancel before day 8 and you pay nothing. Rather talk first? Book 30 minutes and we\'ll still do $99 a month, held until 24 hours after the call.';
       if (tick) { clearInterval(tick); tick = null; }
     }
   }
