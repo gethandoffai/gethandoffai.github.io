@@ -359,6 +359,8 @@ function submit() {
   const pl = payload();
   if (answers.heard) pl.source = (pl.source || answers.source) + ' | heard: ' + answers.heard;
   try { pl.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (window.HO && HO.bid) pl.b = HO.bid();
+  const hp = document.getElementById('hp'); if (hp && hp.value) pl.hp = hp.value;  // hidden box only bots fill
   send(pl, res => {
     answers.result = res;
     // Funnel (Dec 26): straight to their offer page with the 30 minute $99 timer; the call button sits on it
@@ -383,6 +385,7 @@ function sendDetails() {
 
 render();
 </script>
+<input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <script src="/ho.js"></script>
 </body>
 </html>

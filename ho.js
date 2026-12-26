@@ -29,6 +29,11 @@
     if (!/^[a-f0-9]{12,40}$/.test(id || '')) return;
     try { localStorage.setItem('ho_lead', id); } catch (e) {}
   };
+  // Random browser id for the signup caps (the backend can't see IPs). Not tied to a person.
+  HO.bid = function () {
+    var b = ''; try { b = localStorage.getItem('ho_b') || ''; if (!b) { b = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('ho_b', b); } } catch (e) {}
+    return b;
+  };
   HO.post = function (obj) {
     if (LOCAL) return;
     try { navigator.sendBeacon(HO.ENDPOINT, JSON.stringify(obj)); } catch (e) {}
@@ -72,7 +77,7 @@
         btn.disabled = true; btn.textContent = 'Saving...';
         var src = ''; try { src = localStorage.getItem('ho_src') || ''; } catch (e) {}
         var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-        var b = ''; try { b = localStorage.getItem('ho_b') || ''; if (!b) { b = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('ho_b', b); } } catch (e) {}
+        var b = HO.bid();
         var hp = f.querySelector('[name=website]');  // hidden box only bots fill
         fetch(HO.ENDPOINT, { method: 'POST', body: JSON.stringify({ event: 'signup', email: email, tz: tz, b: b, website: hp ? hp.value : '', source: 'site ' + location.pathname + (src ? ' | first: ' + src : '') }) })
           .then(function (r) { return r.json(); })

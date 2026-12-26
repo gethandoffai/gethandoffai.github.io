@@ -164,7 +164,7 @@ let askName = '';
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 function saveLead(contact){
   if (LOCAL) return;
-  try { navigator.sendBeacon(FUNNEL, JSON.stringify({ name: askName, company: askName, email: contact || 'not given yet', business: D.ask.business || '', task: D.ask.task || `Personal demo, asked from ${D.id}`, source })); } catch (e) {}
+  try { navigator.sendBeacon(FUNNEL, JSON.stringify({ name: askName, company: askName, email: contact || 'not given yet', business: D.ask.business || '', task: D.ask.task || `Personal demo, asked from ${D.id}`, source, b: (() => { try { let b = localStorage.getItem('ho_b'); if (!b) { b = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('ho_b', b); } return b; } catch (e) { return ''; } })() })); } catch (e) {}
 }
 function askView(title, body, form, note){
   coach.innerHTML = `<div class="hx-top"><span class="hx-n">Your turn</span><button class="hx-x" aria-label="Close">×</button></div><h3>${title}</h3><p>${body}</p>${form}${note ? `<p class="hx-note">${note}</p>` : ''}`;
