@@ -8,8 +8,8 @@
   HO.ENDPOINT = 'https://script.google.com/macros/s/AKfycbyKjlOzj3mMTQH7h-Zfn9RVoqlbDA0ZaeIy0lXaEQxHMpAaohFVYHPN29nLZRv7vBtKjQ/exec';
   HO.PIXEL_ID = '';            // Meta pixel ID goes here (Events Manager > Data sources). Empty = no pixel.
   HO.FLAGS = {
-    home150: false,            // home page shows $150 struck through next to $99
-    signup: false              // "Get $99/mo instead of $150" email box for visitors who never filled the form
+    home150: true,             // home page shows $150 struck through next to $99
+    signup: true               // "Get $99/mo instead of $150" email box for visitors who never filled the form
   };
   HO.PAY99 = 'https://buy.stripe.com/00wdR9gRw34U3Td6D52oE0e';
   HO.PAY150 = 'https://buy.stripe.com/eVqbJ1fNsdJyexRf9B2oE0f';
