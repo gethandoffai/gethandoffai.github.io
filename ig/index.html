@@ -119,12 +119,22 @@ src="https://www.facebook.com/tr?id=1839722900644771&ev=PageView&noscript=1"
 <script>
 (function () {
   var $ = function (x) { return document.getElementById(x); };
-  $('buy').href = HO.PAY99;
+  // Creator tag: /ig?ref=name. Kept in this browser so a later visit still counts for that creator.
+  // Stripe gets client_reference_id "ig_<ref>" (Stripe allows letters, numbers, - and _ only).
+  var q = new URLSearchParams(location.search);
+  var ref = (q.get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  try {
+    if (ref) localStorage.setItem('ho_ref', ref); else ref = localStorage.getItem('ho_ref') || '';
+    if (ref && !localStorage.getItem('ho_src')) localStorage.setItem('ho_src', 'ig ref=' + ref + ' on /ig ' + new Date().toISOString().slice(0, 10));
+  } catch (e) {}
+  var buy = new URL(HO.PAY99);
+  buy.searchParams.set('client_reference_id', ref ? 'ig_' + ref : 'ig');
+  $('buy').href = buy.toString();
   $('book').href = HO.BOOK;
-  var id = HO.lead && HO.lead();
-  function track(u) { if (id) HO.post({ event: 'click', l: id, path: location.pathname, e: 'ig', u: u }); }
-  $('buy').addEventListener('click', function () { if (window.fbq) fbq('track', 'InitiateCheckout'); track('buy99'); });
-  $('book').addEventListener('click', function () { track('book'); });
+  var src = 'ig ref=' + (ref || 'none');
+  HO.post({ event: 'step', visit: Math.random().toString(36).slice(2, 10), step: 'ig', source: src });
+  $('buy').addEventListener('click', function () { if (window.fbq) fbq('track', 'InitiateCheckout'); HO.post({ event: 'step', visit: 'c' + Date.now().toString(36), step: 'ig buy99', source: src }); });
+  $('book').addEventListener('click', function () { HO.post({ event: 'step', visit: 'c' + Date.now().toString(36), step: 'ig book', source: src }); });
 })();
 </script>
 </body></html>
