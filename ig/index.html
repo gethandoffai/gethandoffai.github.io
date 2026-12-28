@@ -125,7 +125,13 @@ src="https://www.facebook.com/tr?id=1839722900644771&ev=PageView&noscript=1"
   var ref = (q.get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
   try {
     if (ref) localStorage.setItem('ho_ref', ref); else ref = localStorage.getItem('ho_ref') || '';
-    if (ref && !localStorage.getItem('ho_src')) localStorage.setItem('ho_src', 'ig ref=' + ref + ' on /ig ' + new Date().toISOString().slice(0, 10));
+    // First touch for the lead form: the creator tag, or the bio/post tag (utm_content) that Instagram links carry
+    var tag = (q.get('utm_content') || q.get('utm_source') || '').replace(/[^A-Za-z0-9 ._-]/g, '').slice(0, 60);
+    var day = new Date().toISOString().slice(0, 10);
+    if (!localStorage.getItem('ho_src')) {
+      if (ref) localStorage.setItem('ho_src', 'ig ref=' + ref + ' on /ig ' + day);
+      else if (tag) localStorage.setItem('ho_src', tag + ' on /ig ' + day);
+    }
   } catch (e) {}
   var buy = new URL(HO.PAY99);
   buy.searchParams.set('client_reference_id', ref ? 'ig_' + ref : 'ig');

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <script>/* Instagram visitors (in-app browser or instagram.com referrer) go to /ig, the $99 page, keeping ?ref. ?stay=1 skips this. */
 (function(){try{var q=new URLSearchParams(location.search);if(q.get('stay')==='1')return;var ua=navigator.userAgent||'',r=document.referrer||'';
-if(/Instagram/i.test(ua)||/^https?:\/\/([a-z0-9-]+\.)*instagram\.com/i.test(r)){var t='/ig/',ref=q.get('ref');if(ref)t+='?ref='+encodeURIComponent(ref);location.replace(t);}}catch(e){}})();</script>
+if(/Instagram/i.test(ua)||/^https?:\/\/([a-z0-9-]+\.)*instagram\.com/i.test(r)){var t='/ig/',p=new URLSearchParams(),ref=q.get('ref'),src=q.get('utm_content')||q.get('utm_source');if(ref)p.set('ref',ref);if(src)p.set('utm_content',src);var s=p.toString();if(s)t+='?'+s;location.replace(t);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>See Handoff · AI help for your small business, all in one place</title>
 <meta name="description" content="We set up an AI assistant for your business, so replies, posts, research and the busywork live in one place. free for 7 days, then $150 a month, no setup fee.">
