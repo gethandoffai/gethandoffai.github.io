@@ -38,7 +38,9 @@
     if (LOCAL) return;
     try { navigator.sendBeacon(HO.ENDPOINT, JSON.stringify(obj)); } catch (e) {}
   };
-  HO.setLead(q.get('l'));
+  // ?l= was taken out of the address bar by the snippet in the page head (before the pixel); fall back to the URL on pages without it
+  HO.urlLead = typeof window.HO_LEAD_FROM_URL === 'string' ? window.HO_LEAD_FROM_URL : q.get('l');
+  HO.setLead(HO.urlLead);
 
   // Time on site, per page view, sent when the page is hidden (covers tab switch, close and phone lock)
   var shown = Date.now(), total = 0, sent = 0;

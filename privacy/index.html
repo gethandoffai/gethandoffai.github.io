@@ -24,6 +24,10 @@ ul { padding-left:20px; }
 a { color:var(--amber); }
 .date { font:500 12px/1.4 "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:28px; }
 </style>
+<!-- Lead id: take ?l= out of the address bar before the Meta pixel reads the URL. ho.js and the page code use window.HO_LEAD_FROM_URL. -->
+<script>
+(function(){try{var u=new URL(location.href),l=u.searchParams.get('l');if(l!==null){window.HO_LEAD_FROM_URL=l;u.searchParams.delete('l');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)

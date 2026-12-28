@@ -105,6 +105,10 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<!-- Lead id: take ?l= out of the address bar before the Meta pixel reads the URL. ho.js and the page code use window.HO_LEAD_FROM_URL. -->
+<script>
+(function(){try{var u=new URL(location.href),l=u.searchParams.get('l');if(l!==null){window.HO_LEAD_FROM_URL=l;u.searchParams.delete('l');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)

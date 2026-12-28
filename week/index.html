@@ -153,6 +153,10 @@ main{padding:26px 30px 60px;display:flex;flex-direction:column;gap:20px;min-widt
 .dots{display:flex;gap:4px;margin-top:8px}.dots i{width:6px;height:6px;border-radius:50%;background:#fff8}.dots i:first-child{background:#fff}
 @media (max-width:900px){.brandc{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:repeat(7,minmax(130px,1fr));overflow-x:auto}.pdet{grid-template-columns:minmax(0,1fr)}.pbig{max-width:260px}}
 </style>
+<!-- Lead id: take ?l= out of the address bar before the Meta pixel reads the URL. ho.js and the page code use window.HO_LEAD_FROM_URL. -->
+<script>
+(function(){try{var u=new URL(location.href),l=u.searchParams.get('l');if(l!==null){window.HO_LEAD_FROM_URL=l;u.searchParams.delete('l');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)

@@ -86,6 +86,10 @@ small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
  .heroC{min-height:0}.big span{font-size:64px}.foot{flex-wrap:wrap;border-radius:24px;margin:16px 14px 24px}
 }</style>
 <style>.steps3{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;padding:0}.steps3 li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:8px 16px 8px 8px}.steps3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hl);color:#fff;font-size:14px}@media(max-width:600px){.steps3{flex-direction:column;align-items:center}.steps3 li{font-size:16px}}</style>
+<!-- Lead id: take ?l= out of the address bar before the Meta pixel reads the URL. ho.js and the page code use window.HO_LEAD_FROM_URL. -->
+<script>
+(function(){try{var u=new URL(location.href),l=u.searchParams.get('l');if(l!==null){window.HO_LEAD_FROM_URL=l;u.searchParams.delete('l');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
