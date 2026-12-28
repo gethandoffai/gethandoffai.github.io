@@ -21,12 +21,16 @@ if(/Instagram/i.test(ua)||/^https?:\/\/([a-z0-9-]+\.)*instagram\.com/i.test(r)){
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
+/* Stand-in fonts sized like Outfit and Instrument Serif, so text does not re-wrap (and the page does not jump) when the web fonts arrive. Only shows while they load. */
+@font-face { font-family: "Outfit Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 93.7%; }
+@font-face { font-family: "Outfit Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 900; size-adjust: 93.7%; }
+@font-face { font-family: "Instrument Serif Fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; size-adjust: 77.1%; }
 /* Where the Instagram bio link lands. Sells Handoff first, a few live demos lower down. Same look as the landing page. */
 :root {
   --bg: #161617; --card: #1f1f21; --line: #2f2f33; --fg: #f2f2f3; --muted: #a3a5ab;
   --blue: #4f7bff; --amber: #ffb347; --purple: #9a6cf0; --ink: #161617;
-  --display: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --display: "Outfit", "Outfit Fallback", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", Georgia, serif;
   --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   color-scheme: dark;
