@@ -86,6 +86,13 @@ small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
  .heroC{min-height:0}.big span{font-size:64px}.foot{flex-wrap:wrap;border-radius:24px;margin:16px 14px 24px}
 }</style>
 <style>.steps3{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;padding:0}.steps3 li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:8px 16px 8px 8px}.steps3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hl);color:#fff;font-size:14px}@media(max-width:600px){.steps3{flex-direction:column;align-items:center}.steps3 li{font-size:16px}}</style>
+<style>.oldway{width:100%;border-collapse:separate;border-spacing:0;background:rgb(255 255 255/.62);border:1px solid var(--gb2);border-radius:20px;overflow:hidden;text-align:left;table-layout:fixed}
+.oldway th,.oldway td{padding:17px 24px;vertical-align:middle;border-top:1px solid rgb(15 29 43/.1);font-size:19px;line-height:1.35;text-wrap:balance}
+.oldway thead th{border-top:0;padding:14px 24px;font-size:14px;font-weight:650;color:var(--sub)}.oldway thead th+th{color:var(--eb)}
+.oldway tbody th{font-weight:400;color:var(--sub)}.oldway td{font-weight:650;background:rgb(255 255 255/.4)}
+.oldway s{text-decoration:none;background:linear-gradient(var(--hl),var(--hl)) 0 56%/100% 2px no-repeat}
+@media(max-width:860px){.oldway th,.oldway td{padding:13px 12px;font-size:16px}.oldway thead th{padding:11px 12px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.oldway.wait s{background-size:0 2px}.oldway.go s{transition:background-size .5s ease-out;transition-delay:calc(var(--i)*.16s)}}</style>
 <!-- Lead id: take ?l= out of the address bar before the Meta pixel reads the URL. ho.js and the page code use window.HO_LEAD_FROM_URL. -->
 <script>
 (function(){try{var u=new URL(location.href),l=u.searchParams.get('l');if(l!==null){window.HO_LEAD_FROM_URL=l;u.searchParams.delete('l');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();
@@ -119,7 +126,15 @@ src="https://www.facebook.com/tr?id=1839722900644771&ev=PageView&noscript=1"
 <p class="fine">Free for 7 days, then $150 a month. Card needed to start. Cancel before day 8 and you pay nothing. No setup fee.</p></div>
    <div class="stageB"><div class="float f1 glass"><small>Inquiries &middot; 8:12 am</small><b>Owen T. wants a cake tasting</b><span class="pill">Book Thu 2:30</span></div>
    <div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><span class="sbt">9:41</span><i class="di"></i><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.8 10.8 0 0 0 8 .4C5.1.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.3 7.3 0 0 0 8 4c-1.9 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill-opacity=".45"/></svg></span></div><img src="look/phone-today-flat.jpg" width="451" height="1000" alt="Today screen on a phone"></div></div>
-   <div class="float f2 glass"><small>Posts</small><b>3 posts ready for this week</b><span class="pill">Looks good</span></div></div></section><section id="how" class="sec"><div class="glass panel">
+   <div class="float f2 glass"><small>Posts</small><b>3 posts ready for this week</b><span class="pill">Looks good</span></div></div></section><section id="oldway" class="sec"><div class="glass panel">
+<p class="eyebrow">The old way</p><h2>Cross it off your list.</h2>
+<table class="oldway"><thead><tr><th scope="col">Doing it all yourself</th><th scope="col">With Handoff</th></tr></thead><tbody>
+ <tr style="--i:0"><th scope="row"><s>Answering inquiries at night</s></th><td>Replies drafted, you tap yes</td></tr>
+ <tr style="--i:1"><th scope="row"><s>Forgetting to post</s></th><td>The week's posts, ready to look over</td></tr>
+ <tr style="--i:2"><th scope="row"><s>Reviews with no reply</s></th><td>A reply drafted in your voice</td></tr>
+ <tr style="--i:3"><th scope="row"><s>Learning another AI tool</s></th><td>We set it up with you</td></tr>
+</tbody></table>
+</div></section><section id="how" class="sec"><div class="glass panel">
 <p class="eyebrow">How it works</p><h2>Your goals. Their work. Your tap.</h2>
 <div class="three">
  <div class="card glass2"><div class="num">1</div><h3>Tell it your goals</h3><p>Say it the way you'd tell a friend.</p>
@@ -165,6 +180,10 @@ window.scrollTo(0, 0);
 window.addEventListener('hashchange', function () {
   history.replaceState(null, '', location.pathname + location.search);
 });
+</script>
+<script>
+// Old way list: draw the cross-out lines once, when the list comes into view. Without this script they are simply there.
+(function(){var t=document.querySelector('.oldway');if(!t||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;t.classList.add('wait');new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();t.classList.add('go');t.classList.remove('wait');}},{threshold:.35}).observe(t);})();
 </script>
 <script src="/ho.js"></script>
 </body>
